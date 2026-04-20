@@ -12,9 +12,15 @@ final class ChartView: UIView {
     var onLongPressCandle: ((Int) -> Void)?
 
     private(set) var candles: [CandleModel] = []
-    private var selectedIndex: Int = 0
+    private(set) var selectedIndex: Int = 0
 
     private let collectionView = UICollectionView(frame: .zero, collectionViewLayout: CandleCollectionViewLayout())
+    
+    private let lineChartView = LineChartView()
+    private let chartModeStack = UIStackView()
+    private let candlesModeButton = UIButton(type: .system)
+    private let lineModeButton = UIButton(type: .system)
+    private var displayMode: ChartDisplayMode = .candles 
 
     private let pairLabel = UILabel()
     private let openLabel = UILabel()
@@ -26,7 +32,9 @@ final class ChartView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        setupUI()
+        setupUIChartView()
+        setupUILineChart()
+        setupConstraintsChartView()
     }
 
     required init?(coder: NSCoder) {
@@ -36,11 +44,13 @@ final class ChartView: UIView {
     func updateCandles(_ candles: [CandleModel]) {
         self.candles = candles
         collectionView.reloadData()
+        lineChartView.setPrices(candles.map(\.closeCandel))
     }
 
     func updateSelectedIndex(_ index: Int) {
         selectedIndex = index
         collectionView.reloadData()
+        
     }
 
     func updatePairTitle(base: String, counter: String) {
@@ -63,17 +73,17 @@ final class ChartView: UIView {
     }
 }
 
+//-MARK: -UI ChartView
 private extension ChartView {
-    func setupUI() {
+    func setupUIChartView() {
         backgroundColor = Theme.colorDesignSystem.green
 
-        addSubviews()
-        setupConstraints()
-        setupLabels()
-        setupCollection()
+        addSubviewsChartView()
+        setupLabelsChartView()
+        setupCollectionChatrView()
     }
     
-    func addSubviews() {
+    func addSubviewsChartView() {
         addSubview(pairLabel)
         addSubview(collectionView)
         addSubview(openLabel)
@@ -84,7 +94,7 @@ private extension ChartView {
         addSubview(recommendationValueLabel)
     }
     
-    func setupConstraints() {
+    func setupConstraintsChartView() {
         pairLabel.translatesAutoresizingMaskIntoConstraints = false
         collectionView.translatesAutoresizingMaskIntoConstraints = false
         openLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -94,37 +104,48 @@ private extension ChartView {
         recommendationTitleLabel.translatesAutoresizingMaskIntoConstraints = false
         recommendationValueLabel.translatesAutoresizingMaskIntoConstraints = false
         
+        chartModeStack.translatesAutoresizingMaskIntoConstraints = false
+        lineChartView.translatesAutoresizingMaskIntoConstraints = false
+        
         NSLayoutConstraint.activate([
             pairLabel.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 12),
             pairLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
             pairLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-
-            collectionView.topAnchor.constraint(equalTo: pairLabel.bottomAnchor, constant: 16),
+            
+            chartModeStack.topAnchor.constraint(equalTo: pairLabel.bottomAnchor, constant: 12),
+            chartModeStack.centerXAnchor.constraint(equalTo: centerXAnchor),
+            
+            collectionView.topAnchor.constraint(equalTo: chartModeStack.bottomAnchor, constant: 12),
             collectionView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
             collectionView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
             collectionView.heightAnchor.constraint(equalToConstant: 190),
-
+            
             openLabel.topAnchor.constraint(equalTo: collectionView.bottomAnchor, constant: 16),
             openLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-
+            
             closeLabel.topAnchor.constraint(equalTo: openLabel.bottomAnchor, constant: 8),
             closeLabel.leadingAnchor.constraint(equalTo: openLabel.leadingAnchor),
-
+            
             highLabel.topAnchor.constraint(equalTo: closeLabel.bottomAnchor, constant: 8),
             highLabel.leadingAnchor.constraint(equalTo: openLabel.leadingAnchor),
-
+            
             lowLabel.topAnchor.constraint(equalTo: highLabel.bottomAnchor, constant: 8),
             lowLabel.leadingAnchor.constraint(equalTo: openLabel.leadingAnchor),
-
+            
             recommendationTitleLabel.topAnchor.constraint(equalTo: lowLabel.bottomAnchor, constant: 20),
             recommendationTitleLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-
+            
             recommendationValueLabel.topAnchor.constraint(equalTo: recommendationTitleLabel.bottomAnchor, constant: 8),
-            recommendationValueLabel.leadingAnchor.constraint(equalTo: recommendationTitleLabel.leadingAnchor)
+            recommendationValueLabel.leadingAnchor.constraint(equalTo: recommendationTitleLabel.leadingAnchor),
+            
+            lineChartView.topAnchor.constraint(equalTo: collectionView.topAnchor),
+            lineChartView.leadingAnchor.constraint(equalTo: collectionView.leadingAnchor),
+            lineChartView.trailingAnchor.constraint(equalTo: collectionView.trailingAnchor),
+            lineChartView.bottomAnchor.constraint(equalTo: collectionView.bottomAnchor),
         ])
     }
     
-    func setupLabels() {
+    func setupLabelsChartView() {
         pairLabel.textColor = .white
         pairLabel.font = Theme.fontDesignSystem.bold(size: 20)
         pairLabel.textAlignment = .center
@@ -142,7 +163,7 @@ private extension ChartView {
         recommendationValueLabel.font = Theme.fontDesignSystem.bold(size: 18)
     }
     
-    func setupCollection() {
+    func setupCollectionChatrView() {
         collectionView.backgroundColor = UIColor.black.withAlphaComponent(0.08)
         collectionView.layer.cornerRadius = 12
         collectionView.showsHorizontalScrollIndicator = false
@@ -162,31 +183,69 @@ private extension ChartView {
     }
 }
 
-extension ChartView: UICollectionViewDataSource, UICollectionViewDelegate {
-    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        candles.count
+//-MARK: UI LineChartView
+private extension ChartView {
+    func setupUILineChart() {
+        addSubviewsLineChart()
+        setupButtonLineChart()
+        setupLineChartView()
+        setupStackViewLineChart()
+        applyDisplayMode()
     }
+    
+    func addSubviewsLineChart() {
+        addSubview(chartModeStack)
+        addSubview(lineChartView)
+        
+        chartModeStack.addArrangedSubview(candlesModeButton)
+        chartModeStack.addArrangedSubview(lineModeButton)
+    }
+    
+    func setupButtonLineChart() {
+        candlesModeButton.setImage(UIImage(systemName: "chart.bar.xaxis"), for: .normal)
+        lineModeButton.setImage(UIImage(systemName: "chart.xyaxis.line"), for: .normal)
+        
+        candlesModeButton.tintColor = .white
+        lineModeButton.tintColor = .white
 
-    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard
-            let cell = collectionView.dequeueReusableCell(
-                withReuseIdentifier: CandleCollectionViewCell.reuseIdentifier,
-                for: indexPath
-            ) as? CandleCollectionViewCell
-        else {
-            return UICollectionViewCell()
+        candlesModeButton.addTarget(self, action: #selector(selectCandlesMode), for: .touchUpInside)
+        lineModeButton.addTarget(self, action: #selector(selectLineMode), for: .touchUpInside)
+    }
+    
+    func setupLineChartView() {
+        lineChartView.backgroundColor = UIColor.black.withAlphaComponent(0.08)
+        lineChartView.layer.cornerRadius = Theme.sizeDesignSystem.CornerRadius.medium
+        lineChartView.clipsToBounds = true
+    }
+    
+    func setupStackViewLineChart() {
+        chartModeStack.axis = .horizontal
+        chartModeStack.spacing = Theme.spacingDesignSystem.large
+        chartModeStack.alignment = .center
+    }
+    
+    func applyDisplayMode() {
+        switch displayMode {
+        case .candles:
+            collectionView.isHidden = false
+            lineChartView.isHidden = true
+            candlesModeButton.alpha = 1
+            lineModeButton.alpha = 0.45
+        case .line:
+            collectionView.isHidden = true
+            lineChartView.isHidden = false
+            candlesModeButton.alpha = 0.45
+            lineModeButton.alpha = 1
         }
-
-        let candle = candles[indexPath.item]
-        let isSelected = indexPath.item == selectedIndex
-        let maxRange = candles.map { $0.highCandel - $0.lowCandel }.max() ?? 1
-        let scale = CGFloat(120 / max(maxRange, 1))
-
-        cell.configure(with: candle, scale: scale, isSelected: isSelected)
-        return cell
     }
-
-    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        onSelectCandle?(indexPath.item)
+    
+    @objc func selectCandlesMode() {
+        displayMode = .candles
+        applyDisplayMode()
+    }
+    
+    @objc func selectLineMode() {
+        displayMode = .line
+        applyDisplayMode()
     }
 }

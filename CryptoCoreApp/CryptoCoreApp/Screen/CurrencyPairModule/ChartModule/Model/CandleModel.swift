@@ -19,3 +19,7 @@ struct CandleModel {
     }
 }
 
+enum ChartDisplayMode {
+    case candles
+    case line
+}

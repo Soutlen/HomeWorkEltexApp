@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D12FC1972F93FC0E00632B29 /* LineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1962F93FC0E00632B29 /* LineChartView.swift */; };
+		D12FC19A2F958C3300632B29 /* Extension + DataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1992F958C3300632B29 /* Extension + DataSource.swift */; };
+		D12FC19C2F958C8300632B29 /* Extension + Delegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC19B2F958C8300632B29 /* Extension + Delegate.swift */; };
 		D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */; };
 		D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8ADA2F8D1FA80067F761 /* SceneDelegate.swift */; };
 		D1DC8AE02F8D1FA80067F761 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */; };
@@ -53,6 +56,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		D12FC1962F93FC0E00632B29 /* LineChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineChartView.swift; sourceTree = "<group>"; };
+		D12FC1992F958C3300632B29 /* Extension + DataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension + DataSource.swift"; sourceTree = "<group>"; };
+		D12FC19B2F958C8300632B29 /* Extension + Delegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension + Delegate.swift"; sourceTree = "<group>"; };
 		D166DF822F8B7DD70090F6DC /* CryptoCoreApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CryptoCoreApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -147,9 +153,11 @@
 		D12FC1892F9332B600632B29 /* View + VC */ = {
 			isa = PBXGroup;
 			children = (
-				D1DC8B382F8D33860067F761 /* CandleView.swift */,
+				D12FC1982F958C1700632B29 /* Extension + DataSource + Delegate */,
 				D1DC8B302F8D33460067F761 /* ChartView.swift */,
 				D1DC8B2E2F8D333B0067F761 /* ChartViewController.swift */,
+				D1DC8B382F8D33860067F761 /* CandleView.swift */,
+				D12FC1962F93FC0E00632B29 /* LineChartView.swift */,
 			);
 			path = "View + VC";
 			sourceTree = "<group>";
@@ -226,6 +234,15 @@
 				D1DC8B472F91A0170067F761 /* CandleGenerator.swift */,
 			);
 			path = Domain;
+			sourceTree = "<group>";
+		};
+		D12FC1982F958C1700632B29 /* Extension + DataSource + Delegate */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC1992F958C3300632B29 /* Extension + DataSource.swift */,
+				D12FC19B2F958C8300632B29 /* Extension + Delegate.swift */,
+			);
+			path = "Extension + DataSource + Delegate";
 			sourceTree = "<group>";
 		};
 		D166DF792F8B7DD70090F6DC = {
@@ -476,6 +493,7 @@
 			files = (
 				D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */,
 				D1DC8AEA2F8D20270067F761 /* ThemeSize.swift in Sources */,
+				D12FC19A2F958C3300632B29 /* Extension + DataSource.swift in Sources */,
 				D1DC8B242F8D30210067F761 /* TradeScreenViewController.swift in Sources */,
 				D1DC8B312F8D33460067F761 /* ChartView.swift in Sources */,
 				D1DC8B132F8D22D50067F761 /* CurrencyPairModel.swift in Sources */,
@@ -486,6 +504,7 @@
 				D1DC8B362F8D33680067F761 /* CandleModel.swift in Sources */,
 				D1DC8B162F8D2F950067F761 /* Portfolio.swift in Sources */,
 				D1DC8B392F8D33860067F761 /* CandleView.swift in Sources */,
+				D12FC19C2F958C8300632B29 /* Extension + Delegate.swift in Sources */,
 				D1DC8AE62F8D1FEC0067F761 /* ThemeFont.swift in Sources */,
 				D1DC8AF52F8D21950067F761 /* CurrencyPairCollectionViewLayout.swift in Sources */,
 				D1DC8B4B2F91A3770067F761 /* ActionButton.swift in Sources */,
@@ -508,6 +527,7 @@
 				D1DC8B2F2F8D333B0067F761 /* ChartViewController.swift in Sources */,
 				D1DC8B1E2F8D2FDD0067F761 /* TradingСurrencyBot.swift in Sources */,
 				D1DC8B482F91A0170067F761 /* CandleGenerator.swift in Sources */,
+				D12FC1972F93FC0E00632B29 /* LineChartView.swift in Sources */,
 				D1DC8B332F8D33510067F761 /* ChartAssembly.swift in Sources */,
 				D1DC8B0D2F8D228C0067F761 /* CurrencyPairScreenView.swift in Sources */,
 				D1DC8AEC2F8D20370067F761 /* ThemeSpacing.swift in Sources */,
