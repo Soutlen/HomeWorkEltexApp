@@ -25,7 +25,12 @@ final class TradeScreenTableViewCell: UITableViewCell {
 
     func configure(step: TradeStep) {
         topLabel.text = step.description
-
+        if let delta = step.incomeDelta {
+            topView.backgroundColor = delta >= 0
+                ? Theme.colorDesignSystem.green
+                : Theme.colorDesignSystem.red
+            return
+        }
         switch step.action {
         case .buy:
             topView.backgroundColor = Theme.colorDesignSystem.green
@@ -52,7 +57,7 @@ private extension TradeScreenTableViewCell {
 
     func setupLabels() {
         topLabel.textColor = Theme.colorDesignSystem.black
-        topLabel.font = Theme.fontDesignSystem.regular(size: 18)
+        topLabel.font = Theme.fontDesignSystem.regular(size: 16)
         topLabel.numberOfLines = 0
     }
 

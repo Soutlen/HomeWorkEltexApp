@@ -20,6 +20,9 @@ final class CurrencyPairCollectionViewCell: UICollectionViewCell {
     private let currencyLabel = UILabel()
     private let favoriteButton = UIButton()
     
+    private let defaultBackgroundColor = Theme.colorDesignSystem.orange
+    private let selectedBackgroundColor = UIColor.systemGreen.withAlphaComponent(0.85)
+    
     private var currency: CurrencyModel?
     
     weak var delegate: CurrencyPairCollectionViewCellDelegate?
@@ -27,6 +30,12 @@ final class CurrencyPairCollectionViewCell: UICollectionViewCell {
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupUI()
+    }
+    
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        contentView.transform = .identity
+        contentView.backgroundColor = defaultBackgroundColor
     }
 
     required init?(coder: NSCoder) {
@@ -38,15 +47,40 @@ final class CurrencyPairCollectionViewCell: UICollectionViewCell {
         currencyLabel.text = currency.currency
         updateFavoriteAppearance()
     }
+    
+    func animateSelectionFeedback(completion: (() -> Void)? = nil) {
+        UIView.animate(
+            withDuration: 0.12,
+            animations: { [weak self] in
+                self?.contentView.transform = CGAffineTransform(scaleX: 0.95, y: 0.95)
+                self?.contentView.backgroundColor = self?.selectedBackgroundColor
+            },
+            completion: { [weak self] _ in
+            UIView.animate(
+                withDuration: 0.28,
+                delay: 0,
+                usingSpringWithDamping: 0.68,
+                initialSpringVelocity: 0.8,
+                options: [.curveEaseOut],
+                animations: {
+                    self?.contentView.transform = .identity
+                },
+                completion: { _ in
+                    completion?()
+                }
+            )
+        })
+    }
 }
 
+//MARK: - UI
 private extension CurrencyPairCollectionViewCell {
     func setupUI() {
-        self.backgroundColor = .clear
-        self.layer.cornerRadius = Theme.sizeDesignSystem.CornerRadius.medium
-        self.contentView.backgroundColor = Theme.colorDesignSystem.orange
-        self.contentView.layer.cornerRadius = Theme.sizeDesignSystem.CornerRadius.medium
-        self.contentView.layer.masksToBounds = true
+        contentView.backgroundColor = defaultBackgroundColor
+        layer.cornerRadius = Theme.sizeDesignSystem.CornerRadius.medium
+        contentView.backgroundColor = Theme.colorDesignSystem.orange
+        contentView.layer.cornerRadius = Theme.sizeDesignSystem.CornerRadius.medium
+        contentView.layer.masksToBounds = true
         
         addSubviews()
         setupLabel()
@@ -103,10 +137,7 @@ private extension CurrencyPairCollectionViewCell {
     @objc
     func favoriteTapped() {
         guard let currency = currency else { return }
-        delegate?.currencyCollectionViewCell(
-            self,
-            didSelectFavorite: currency
-        )
+        delegate?.currencyCollectionViewCell(self, didSelectFavorite: currency)
     }
 }
 

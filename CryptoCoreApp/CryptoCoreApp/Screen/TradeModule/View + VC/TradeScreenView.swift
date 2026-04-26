@@ -50,8 +50,8 @@ final class TradeScreenView: UIView {
 
 private extension TradeScreenView {
     func setupUI() {
-        backgroundColor = Theme.colorDesignSystem.orange
-        add()
+        backgroundColor = Theme.colorDesignSystem.light
+        addSubviews()
         setupLabel()
         setupButton()
         setupTableView()
@@ -60,7 +60,7 @@ private extension TradeScreenView {
         setupConstraints()
     }
 
-    func add() {
+    func addSubviews() {
         addSubview(titleLabel)
         addSubview(infoDataLabel)
         addSubview(tableView)
@@ -161,7 +161,6 @@ private extension TradeScreenView {
 
     @objc
     func onTouchDown() {
-        print("Tap")
         self.onRunTap?()
     }
 }

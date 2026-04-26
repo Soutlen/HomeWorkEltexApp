@@ -8,8 +8,16 @@
 
 /* Begin PBXBuildFile section */
 		D12FC1972F93FC0E00632B29 /* LineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1962F93FC0E00632B29 /* LineChartView.swift */; };
-		D12FC19A2F958C3300632B29 /* Extension + DataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1992F958C3300632B29 /* Extension + DataSource.swift */; };
-		D12FC19C2F958C8300632B29 /* Extension + Delegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC19B2F958C8300632B29 /* Extension + Delegate.swift */; };
+		D12FC19E2F96982600632B29 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D12FC19D2F96982600632B29 /* Launch Screen.storyboard */; };
+		D12FC1A12F96990000632B29 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1A02F96990000632B29 /* SplashScreenViewController.swift */; };
+		D12FC1A92F969C0C00632B29 /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1A82F969C0C00632B29 /* SplashScreenView.swift */; };
+		D12FC1AC2F9B272A00632B29 /* CurrencyPairCollectionView + DataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1AB2F9B272A00632B29 /* CurrencyPairCollectionView + DataSource.swift */; };
+		D12FC1AE2F9B275F00632B29 /* CurrencyPairCollectionView + Delegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1AD2F9B275F00632B29 /* CurrencyPairCollectionView + Delegate.swift */; };
+		D12FC1B02F9C6D6800632B29 /* ChartCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1AF2F9C6D6800632B29 /* ChartCollectionView.swift */; };
+		D12FC1B22F9CFC4000632B29 /* TradingConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1B12F9CFC4000632B29 /* TradingConfig.swift */; };
+		D12FC1B42F9CFDA700632B29 /* BotIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1B32F9CFDA700632B29 /* BotIdentity.swift */; };
+		D12FC1B62F9D29A900632B29 /* Wallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1B52F9D29A900632B29 /* Wallet.swift */; };
+		D12FC1B82F9D3C9300632B29 /* WalletBalanceViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1B72F9D3C9300632B29 /* WalletBalanceViewController.swift */; };
 		D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */; };
 		D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8ADA2F8D1FA80067F761 /* SceneDelegate.swift */; };
 		D1DC8AE02F8D1FA80067F761 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */; };
@@ -57,8 +65,16 @@
 
 /* Begin PBXFileReference section */
 		D12FC1962F93FC0E00632B29 /* LineChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineChartView.swift; sourceTree = "<group>"; };
-		D12FC1992F958C3300632B29 /* Extension + DataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension + DataSource.swift"; sourceTree = "<group>"; };
-		D12FC19B2F958C8300632B29 /* Extension + Delegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension + Delegate.swift"; sourceTree = "<group>"; };
+		D12FC19D2F96982600632B29 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
+		D12FC1A02F96990000632B29 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
+		D12FC1A82F969C0C00632B29 /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenView.swift; sourceTree = "<group>"; };
+		D12FC1AB2F9B272A00632B29 /* CurrencyPairCollectionView + DataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CurrencyPairCollectionView + DataSource.swift"; sourceTree = "<group>"; };
+		D12FC1AD2F9B275F00632B29 /* CurrencyPairCollectionView + Delegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CurrencyPairCollectionView + Delegate.swift"; sourceTree = "<group>"; };
+		D12FC1AF2F9C6D6800632B29 /* ChartCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartCollectionView.swift; sourceTree = "<group>"; };
+		D12FC1B12F9CFC4000632B29 /* TradingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradingConfig.swift; sourceTree = "<group>"; };
+		D12FC1B32F9CFDA700632B29 /* BotIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BotIdentity.swift; sourceTree = "<group>"; };
+		D12FC1B52F9D29A900632B29 /* Wallet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wallet.swift; sourceTree = "<group>"; };
+		D12FC1B72F9D3C9300632B29 /* WalletBalanceViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletBalanceViewController.swift; sourceTree = "<group>"; };
 		D166DF822F8B7DD70090F6DC /* CryptoCoreApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CryptoCoreApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -153,7 +169,6 @@
 		D12FC1892F9332B600632B29 /* View + VC */ = {
 			isa = PBXGroup;
 			children = (
-				D12FC1982F958C1700632B29 /* Extension + DataSource + Delegate */,
 				D1DC8B302F8D33460067F761 /* ChartView.swift */,
 				D1DC8B2E2F8D333B0067F761 /* ChartViewController.swift */,
 				D1DC8B382F8D33860067F761 /* CandleView.swift */,
@@ -186,6 +201,9 @@
 			isa = PBXGroup;
 			children = (
 				D1DC8B152F8D2F950067F761 /* Portfolio.swift */,
+				D12FC1B12F9CFC4000632B29 /* TradingConfig.swift */,
+				D12FC1B32F9CFDA700632B29 /* BotIdentity.swift */,
+				D12FC1B52F9D29A900632B29 /* Wallet.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -195,6 +213,7 @@
 			children = (
 				D1DC8B252F8D30300067F761 /* TradeScreenView.swift */,
 				D1DC8B232F8D30210067F761 /* TradeScreenViewController.swift */,
+				D12FC1B72F9D3C9300632B29 /* WalletBalanceViewController.swift */,
 			);
 			path = "View + VC";
 			sourceTree = "<group>";
@@ -236,11 +255,28 @@
 			path = Domain;
 			sourceTree = "<group>";
 		};
-		D12FC1982F958C1700632B29 /* Extension + DataSource + Delegate */ = {
+		D12FC19F2F9698DA00632B29 /* LaunchScreenModule */ = {
 			isa = PBXGroup;
 			children = (
-				D12FC1992F958C3300632B29 /* Extension + DataSource.swift */,
-				D12FC19B2F958C8300632B29 /* Extension + Delegate.swift */,
+				D12FC1A42F96991300632B29 /* View + VC */,
+			);
+			path = LaunchScreenModule;
+			sourceTree = "<group>";
+		};
+		D12FC1A42F96991300632B29 /* View + VC */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC1A02F96990000632B29 /* SplashScreenViewController.swift */,
+				D12FC1A82F969C0C00632B29 /* SplashScreenView.swift */,
+			);
+			path = "View + VC";
+			sourceTree = "<group>";
+		};
+		D12FC1AA2F9B271500632B29 /* Extension + DataSource + Delegate */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC1AB2F9B272A00632B29 /* CurrencyPairCollectionView + DataSource.swift */,
+				D12FC1AD2F9B275F00632B29 /* CurrencyPairCollectionView + Delegate.swift */,
 			);
 			path = "Extension + DataSource + Delegate";
 			sourceTree = "<group>";
@@ -279,6 +315,7 @@
 				D1DC8ADA2F8D1FA80067F761 /* SceneDelegate.swift */,
 				D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */,
 				D1DC8AD92F8D1FA80067F761 /* Info.plist */,
+				D12FC19D2F96982600632B29 /* Launch Screen.storyboard */,
 			);
 			path = CryptoCoreApp;
 			sourceTree = "<group>";
@@ -299,6 +336,7 @@
 			isa = PBXGroup;
 			children = (
 				D1DC8AEF2F8D21620067F761 /* TabBarController */,
+				D12FC19F2F9698DA00632B29 /* LaunchScreenModule */,
 				D1DC8B142F8D2F810067F761 /* TradeModule */,
 				D1DC8AEE2F8D21530067F761 /* CurrencyPairModule */,
 			);
@@ -337,6 +375,7 @@
 		D1DC8AF32F8D21870067F761 /* CollectionView */ = {
 			isa = PBXGroup;
 			children = (
+				D12FC1AA2F9B271500632B29 /* Extension + DataSource + Delegate */,
 				D1DC8AF42F8D21950067F761 /* CurrencyPairCollectionViewLayout.swift */,
 				D1DC8AF62F8D21A60067F761 /* CurrencyPairCollectionViewCell.swift */,
 				D1DC8AF82F8D21BB0067F761 /* CurrencyPairCollectionView.swift */,
@@ -407,6 +446,7 @@
 			children = (
 				D1DC8B3F2F8D3AF80067F761 /* CandelCollectionViewCell.swift */,
 				D1DC8B412F8D3B120067F761 /* CandelCollectionViewLayout.swift */,
+				D12FC1AF2F9C6D6800632B29 /* ChartCollectionView.swift */,
 			);
 			path = CollectionView;
 			sourceTree = "<group>";
@@ -480,6 +520,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D12FC19E2F96982600632B29 /* Launch Screen.storyboard in Resources */,
 				D1DC8AE02F8D1FA80067F761 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -492,19 +533,22 @@
 			buildActionMask = 2147483647;
 			files = (
 				D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */,
+				D12FC1A92F969C0C00632B29 /* SplashScreenView.swift in Sources */,
 				D1DC8AEA2F8D20270067F761 /* ThemeSize.swift in Sources */,
-				D12FC19A2F958C3300632B29 /* Extension + DataSource.swift in Sources */,
 				D1DC8B242F8D30210067F761 /* TradeScreenViewController.swift in Sources */,
 				D1DC8B312F8D33460067F761 /* ChartView.swift in Sources */,
 				D1DC8B132F8D22D50067F761 /* CurrencyPairModel.swift in Sources */,
+				D12FC1A12F96990000632B29 /* SplashScreenViewController.swift in Sources */,
+				D12FC1AE2F9B275F00632B29 /* CurrencyPairCollectionView + Delegate.swift in Sources */,
 				D1DC8AE82F8D20060067F761 /* ThemePalette.swift in Sources */,
 				D1DC8AF12F8D216C0067F761 /* TabBarController.swift in Sources */,
 				D1DC8B102F8D22BC0067F761 /* CurrencyPairScreenPresenter.swift in Sources */,
 				D1DC8B262F8D30300067F761 /* TradeScreenView.swift in Sources */,
 				D1DC8B362F8D33680067F761 /* CandleModel.swift in Sources */,
+				D12FC1B22F9CFC4000632B29 /* TradingConfig.swift in Sources */,
 				D1DC8B162F8D2F950067F761 /* Portfolio.swift in Sources */,
+				D12FC1B62F9D29A900632B29 /* Wallet.swift in Sources */,
 				D1DC8B392F8D33860067F761 /* CandleView.swift in Sources */,
-				D12FC19C2F958C8300632B29 /* Extension + Delegate.swift in Sources */,
 				D1DC8AE62F8D1FEC0067F761 /* ThemeFont.swift in Sources */,
 				D1DC8AF52F8D21950067F761 /* CurrencyPairCollectionViewLayout.swift in Sources */,
 				D1DC8B4B2F91A3770067F761 /* ActionButton.swift in Sources */,
@@ -524,13 +568,17 @@
 				D1DC8AE42F8D1FCE0067F761 /* Theme.swift in Sources */,
 				D1DC8B002F8D22070067F761 /* CurrencyShortPickerViewController.swift in Sources */,
 				D1DC8B2C2F8D30760067F761 /* TradeScreenAssembly.swift in Sources */,
+				D12FC1B42F9CFDA700632B29 /* BotIdentity.swift in Sources */,
 				D1DC8B2F2F8D333B0067F761 /* ChartViewController.swift in Sources */,
 				D1DC8B1E2F8D2FDD0067F761 /* TradingСurrencyBot.swift in Sources */,
 				D1DC8B482F91A0170067F761 /* CandleGenerator.swift in Sources */,
 				D12FC1972F93FC0E00632B29 /* LineChartView.swift in Sources */,
 				D1DC8B332F8D33510067F761 /* ChartAssembly.swift in Sources */,
+				D12FC1B82F9D3C9300632B29 /* WalletBalanceViewController.swift in Sources */,
+				D12FC1B02F9C6D6800632B29 /* ChartCollectionView.swift in Sources */,
 				D1DC8B0D2F8D228C0067F761 /* CurrencyPairScreenView.swift in Sources */,
 				D1DC8AEC2F8D20370067F761 /* ThemeSpacing.swift in Sources */,
+				D12FC1AC2F9B272A00632B29 /* CurrencyPairCollectionView + DataSource.swift in Sources */,
 				D1DC8B1C2F8D2FD00067F761 /* PriceGeneratorCurrency.swift in Sources */,
 				D1DC8B442F919E740067F761 /* ChartPresenter.swift in Sources */,
 				D1DC8B0B2F8D226D0067F761 /* CurrencyPairScreenViewController.swift in Sources */,

@@ -30,6 +30,7 @@ final class CurrencyPairScreenFavoriteView: UIView {
 
 private extension CurrencyPairScreenFavoriteView {
     func setupUI() {
+        backgroundColor = Theme.colorDesignSystem.light
         setupAddSubviews()
         setupLabel()
         setupSwitchControl()

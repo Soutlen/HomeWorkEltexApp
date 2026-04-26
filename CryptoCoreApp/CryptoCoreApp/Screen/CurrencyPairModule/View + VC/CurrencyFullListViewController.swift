@@ -48,9 +48,10 @@ final class CurrencyFullListViewController: UIViewController {
     }
 }
 
+//MARK: - UI
 private extension CurrencyFullListViewController {
     func setupUI() {
-        view.backgroundColor = Theme.colorDesignSystem.green
+        view.backgroundColor = Theme.colorDesignSystem.light
         addSubviews()
         setupSegmentControl()
         setupCollectionView()
@@ -65,7 +66,11 @@ private extension CurrencyFullListViewController {
     
     func setupSegmentControl() {
         filterSegmentedControl.selectedSegmentIndex = 0
-        filterSegmentedControl.addTarget(self, action: #selector(filterChanged), for: .valueChanged)
+        filterSegmentedControl.addTarget(
+            self,
+            action: #selector(filterChanged),
+            for: .valueChanged
+        )
     }
     
     func setupCollectionView() {

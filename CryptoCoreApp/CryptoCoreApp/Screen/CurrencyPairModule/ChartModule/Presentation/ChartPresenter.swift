@@ -9,7 +9,7 @@ import Foundation
 
 protocol ChartViewInput: AnyObject {
     func showCandles(_ candles: [CandleModel])
-    func showSelectedCandle(_ candle: CandleModel)
+    func showSelectedCandle(_ candle: CandleModel, at index: Int)
     func showRecommendation(_ action: TradeAction)
     func showPairTitle(base: String, counter: String)
 }
@@ -48,14 +48,14 @@ final class ChartPresenter: ChartViewOutput {
 
         guard let first = candles.first else { return }
         selectedIndex = 0
-        view?.showSelectedCandle(first)
+        view?.showSelectedCandle(first, at: selectedIndex)
         view?.showRecommendation(.hold)
     }
 
     func didSelectCandle(at index: Int) {
         guard candles.indices.contains(index) else { return }
         selectedIndex = index
-        view?.showSelectedCandle(candles[index])
+        view?.showSelectedCandle(candles[index], at: index)
     }
 
     func didLongPressCandle(at index: Int) {

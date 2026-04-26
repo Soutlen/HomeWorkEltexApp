@@ -7,17 +7,20 @@
 
 import Foundation
 
-protocol PriceGeneratorCurrencyProtocol {
-    func nextPrice() -> Double
-    var startPrice: Double { get }
-}
-
-struct PriceGeneratorCurrency: PriceGeneratorCurrencyProtocol {
+final class PriceGeneratorCurrency {
     
-    var startPrice: Double = 800
+    let startPrice: Double
+    private var lastPrice: Double
+    
+    init(startPrice: Double)  {
+        self.startPrice = startPrice
+        self.lastPrice = startPrice
+    }
     
     func nextPrice() -> Double {
-        return startPrice + Double.random(in: -200...200)
+        let floating = lastPrice * Double.random(in: -0.008...0.008)
+        lastPrice = max(lastPrice + floating, startPrice * 0.2)
+        return lastPrice
     }
 }
 

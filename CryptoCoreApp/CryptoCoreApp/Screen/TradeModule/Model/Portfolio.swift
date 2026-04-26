@@ -24,4 +24,19 @@ struct TradeStep {
     let action: TradeAction
     let price: Double
     let description: String
+    let incomeDelta: Double?
+    
+    init(
+        step: Int,
+        action: TradeAction,
+        price: Double,
+        description: String,
+        incomeDelta: Double? = nil
+    ) {
+        self.step = step
+        self.action = action
+        self.price = price
+        self.description = description
+        self.incomeDelta = incomeDelta
+    }
 }

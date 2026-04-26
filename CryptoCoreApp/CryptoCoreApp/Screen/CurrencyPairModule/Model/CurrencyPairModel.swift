@@ -37,7 +37,7 @@ final class CurrencyPairModelGenerator {
     private static let letters = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
     private static func randomCurrency() -> String {
-        let length = Int.random(in: 3...5)
+        let length = Int.random(in: 3...4)
         let code = (0..<length)
             .map { _ in letters.randomElement()! }
             .map { String($0) }

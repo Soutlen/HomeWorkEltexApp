@@ -44,7 +44,7 @@ final class CurrencyShortPickerViewController: UIViewController {
 
 private extension CurrencyShortPickerViewController {
     func setupUI() {
-        view.backgroundColor = Theme.colorDesignSystem.green
+        view.backgroundColor = Theme.colorDesignSystem.light
         title = "Выбор валюты"
         
         addSubviews()

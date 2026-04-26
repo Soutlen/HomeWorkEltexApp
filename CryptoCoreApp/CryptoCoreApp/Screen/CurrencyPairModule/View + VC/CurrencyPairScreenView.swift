@@ -38,7 +38,6 @@ final class CurrencyPairScreenView: UIView {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = Theme.colorDesignSystem.green
         setupUI()
     }
 
@@ -49,6 +48,7 @@ final class CurrencyPairScreenView: UIView {
 
 private extension CurrencyPairScreenView {
     func setupUI() {
+        backgroundColor = Theme.colorDesignSystem.light
         addSubviews()
         setupContainer()
         setupStackView()

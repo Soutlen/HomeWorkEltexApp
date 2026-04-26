@@ -14,9 +14,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
 
         let window = UIWindow(windowScene: windowScene)
-        let tabBarController = TabBarController()
+        let splashScreenViewController = SplashScreenViewController()
         
-        window.rootViewController = tabBarController
+        window.rootViewController = splashScreenViewController
         self.window = window
         window.makeKeyAndVisible()
     }

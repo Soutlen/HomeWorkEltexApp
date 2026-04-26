@@ -1,73 +1,83 @@
-//
-//  TradingСurrencyBot.swift
-//  CryptoCoreApp
-//
-//  Created by Евгений Глоба on 4/13/26.
-//
-
 import Foundation
 
-protocol TradingСurrencyBotProtocol: AnyObject {
-    func runSimulationTrading(iteration: Int) -> [TradeStep]
-}
-
 final class TradingСurrencyBot {
+    private let identity: BotIdentity
     private let exchangeCurrencySimulation: ExchangeCurrencySimulation
-    private let tradeStrategyExchngeCurrency: TradeStrategyExchangeCurrency
-    private let PriceGeneratorCurrency: PriceGeneratorCurrency
+    private let tradeStrategy: TradeStrategyExchangeCurrency
+    private let priceGenerator: PriceGeneratorCurrency
+
+    private var lastBuyPrice: Double?
 
     init(
+        identity: BotIdentity,
         exchangeCurrencySimulation: ExchangeCurrencySimulation,
         strategy: TradeStrategyExchangeCurrency,
-        priceGenerator: PriceGeneratorCurrency,
+        priceGenerator: PriceGeneratorCurrency
     ) {
+        self.identity = identity
         self.exchangeCurrencySimulation = exchangeCurrencySimulation
-        self.tradeStrategyExchngeCurrency = strategy
-        self.PriceGeneratorCurrency = priceGenerator
+        self.tradeStrategy = strategy
+        self.priceGenerator = priceGenerator
     }
-}
 
-extension TradingСurrencyBot: TradingСurrencyBotProtocol {
-    func runSimulationTrading(iteration: Int) -> [TradeStep] {
-        var steps: [TradeStep] = []
+    func runDaySync(day: Int, operations: Int) -> TradeStep {
+        let pair = identity.pair
 
-        for i in 0..<iteration {
-            let price = PriceGeneratorCurrency.nextPrice()
-            let startPrice = PriceGeneratorCurrency.startPrice
-            let action = tradeStrategyExchngeCurrency.choiseAction(
+        let startCounter = exchangeCurrencySimulation.counterBalanceSnapshot()
+        let startBase = exchangeCurrencySimulation.baseBalanceSnapshot()
+
+        for _ in 0..<operations {
+            let price = priceGenerator.nextPrice()
+
+            let base = exchangeCurrencySimulation.baseBalanceSnapshot()
+            let counter = exchangeCurrencySimulation.counterBalanceSnapshot()
+
+            let action = tradeStrategy.chooseAction(
                 price: price,
-                portfoilio: exchangeCurrencySimulation.portfolio,
-                priceGenerator: startPrice
+                baseBalance: base,
+                counterBalance: counter,
+                buyPrice: lastBuyPrice,
+                priceAnchor: priceGenerator.startPrice
             )
+
+            let fraction = Double.random(in: 0.01...0.05)
 
             switch action {
             case .buy:
-                _ = exchangeCurrencySimulation.tradeAll(isBuying: true, price: price)
+                let ok = exchangeCurrencySimulation.trade(
+                    isBuying: true,
+                    price: price,
+                    group: fraction
+                )
+                if ok { lastBuyPrice = price }
+
             case .sell:
-                _ = exchangeCurrencySimulation.tradeAll(isBuying: false, price: price)
+                let ok = exchangeCurrencySimulation.trade(
+                    isBuying: false,
+                    price: price,
+                    group: fraction
+                )
+                if ok { lastBuyPrice = nil }
+
             case .hold:
                 break
             }
-
-            let description: String
-            switch action {
-            case .buy:
-                description = "Step \(i+1): BUY at \(String(format: "%.2f", price))"
-            case .sell:
-                description = "Step \(i+1): SELL at \(String(format: "%.2f", price))"
-            case .hold:
-                description = "Step \(i+1): HOLD at \(String(format: "%.2f", price))"
-            }
-
-            steps.append(TradeStep(
-                step: i + 1,
-                action: action,
-                price: price,
-                description: description,
-            ))
         }
 
-        return steps
+        let endCounter = exchangeCurrencySimulation.counterBalanceSnapshot()
+        
+        let income = endCounter - startCounter
+        
+        let incomeText = String(format: "%+.0f", income)
+        
+        let description = "\(identity.name) (\(pair.base)-\(pair.counter)), day = \(day), income = \(incomeText)$"
+        
+        return TradeStep(
+            step: 0,
+            action: income >= 0 ? .buy : .sell,
+            price: 0,
+            description: description,
+            incomeDelta: income
+        )
     }
 }
-

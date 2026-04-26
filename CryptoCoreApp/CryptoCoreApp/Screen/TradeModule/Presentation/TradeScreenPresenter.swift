@@ -15,7 +15,7 @@ protocol TradeScreenPresenterProtocol: AnyObject {
 final class TradeScreenPresenter {
     weak var view: TradeScreenViewProtocol?
     private let useCase: TradeSimulationUseCaseProtocol
-    
+
     init(useCase: TradeSimulationUseCaseProtocol) {
         self.useCase = useCase
     }
@@ -25,11 +25,17 @@ extension TradeScreenPresenter: TradeScreenPresenterProtocol {
     func didLoad() {
         view?.setSimulationStarted(false)
     }
-    
+
     func didTapRunButton() {
         view?.setSimulationStarted(true)
-        let steps = useCase.execute()
-        view?.showSteps(steps)
+
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            guard let self else { return }
+            let steps = self.useCase.execute()
+
+            DispatchQueue.main.async {
+                self.view?.showSteps(steps)
+            }
+        }
     }
 }
-

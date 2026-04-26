@@ -8,13 +8,13 @@
 import UIKit
 
 final class ChartView: UIView {
+    private let candleCollectionView = ChartCollectionView()
+    
     var onSelectCandle: ((Int) -> Void)?
     var onLongPressCandle: ((Int) -> Void)?
-
+    
     private(set) var candles: [CandleModel] = []
     private(set) var selectedIndex: Int = 0
-
-    private let collectionView = UICollectionView(frame: .zero, collectionViewLayout: CandleCollectionViewLayout())
     
     private let lineChartView = LineChartView()
     private let chartModeStack = UIStackView()
@@ -34,7 +34,7 @@ final class ChartView: UIView {
         super.init(frame: frame)
         setupUIChartView()
         setupUILineChart()
-        setupConstraintsChartView()
+        setupCollectionChartView()
     }
 
     required init?(coder: NSCoder) {
@@ -43,14 +43,13 @@ final class ChartView: UIView {
 
     func updateCandles(_ candles: [CandleModel]) {
         self.candles = candles
-        collectionView.reloadData()
+        candleCollectionView.configure(with: candles, selectedIndex: selectedIndex)
         lineChartView.setPrices(candles.map(\.closeCandel))
     }
 
     func updateSelectedIndex(_ index: Int) {
         selectedIndex = index
-        collectionView.reloadData()
-        
+        candleCollectionView.configure(with: candles, selectedIndex: selectedIndex)
     }
 
     func updatePairTitle(base: String, counter: String) {
@@ -76,16 +75,16 @@ final class ChartView: UIView {
 //-MARK: -UI ChartView
 private extension ChartView {
     func setupUIChartView() {
-        backgroundColor = Theme.colorDesignSystem.green
+        backgroundColor = Theme.colorDesignSystem.light
 
         addSubviewsChartView()
         setupLabelsChartView()
-        setupCollectionChatrView()
+        bindChartCollectionEvents()
     }
     
     func addSubviewsChartView() {
         addSubview(pairLabel)
-        addSubview(collectionView)
+        addSubview(candleCollectionView)
         addSubview(openLabel)
         addSubview(closeLabel)
         addSubview(highLabel)
@@ -94,9 +93,9 @@ private extension ChartView {
         addSubview(recommendationValueLabel)
     }
     
-    func setupConstraintsChartView() {
+    func setupCollectionChartView() {
         pairLabel.translatesAutoresizingMaskIntoConstraints = false
-        collectionView.translatesAutoresizingMaskIntoConstraints = false
+        candleCollectionView.translatesAutoresizingMaskIntoConstraints = false
         openLabel.translatesAutoresizingMaskIntoConstraints = false
         closeLabel.translatesAutoresizingMaskIntoConstraints = false
         highLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -115,12 +114,12 @@ private extension ChartView {
             chartModeStack.topAnchor.constraint(equalTo: pairLabel.bottomAnchor, constant: 12),
             chartModeStack.centerXAnchor.constraint(equalTo: centerXAnchor),
             
-            collectionView.topAnchor.constraint(equalTo: chartModeStack.bottomAnchor, constant: 12),
-            collectionView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            collectionView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            collectionView.heightAnchor.constraint(equalToConstant: 190),
+            candleCollectionView.topAnchor.constraint(equalTo: chartModeStack.bottomAnchor, constant: 12),
+            candleCollectionView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            candleCollectionView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            candleCollectionView.heightAnchor.constraint(equalToConstant: 190),
             
-            openLabel.topAnchor.constraint(equalTo: collectionView.bottomAnchor, constant: 16),
+            openLabel.topAnchor.constraint(equalTo: candleCollectionView.bottomAnchor, constant: 16),
             openLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
             
             closeLabel.topAnchor.constraint(equalTo: openLabel.bottomAnchor, constant: 8),
@@ -138,10 +137,10 @@ private extension ChartView {
             recommendationValueLabel.topAnchor.constraint(equalTo: recommendationTitleLabel.bottomAnchor, constant: 8),
             recommendationValueLabel.leadingAnchor.constraint(equalTo: recommendationTitleLabel.leadingAnchor),
             
-            lineChartView.topAnchor.constraint(equalTo: collectionView.topAnchor),
-            lineChartView.leadingAnchor.constraint(equalTo: collectionView.leadingAnchor),
-            lineChartView.trailingAnchor.constraint(equalTo: collectionView.trailingAnchor),
-            lineChartView.bottomAnchor.constraint(equalTo: collectionView.bottomAnchor),
+            lineChartView.topAnchor.constraint(equalTo: candleCollectionView.topAnchor),
+            lineChartView.leadingAnchor.constraint(equalTo: candleCollectionView.leadingAnchor),
+            lineChartView.trailingAnchor.constraint(equalTo: candleCollectionView.trailingAnchor),
+            lineChartView.bottomAnchor.constraint(equalTo: candleCollectionView.bottomAnchor),
         ])
     }
     
@@ -163,23 +162,13 @@ private extension ChartView {
         recommendationValueLabel.font = Theme.fontDesignSystem.bold(size: 18)
     }
     
-    func setupCollectionChatrView() {
-        collectionView.backgroundColor = UIColor.black.withAlphaComponent(0.08)
-        collectionView.layer.cornerRadius = 12
-        collectionView.showsHorizontalScrollIndicator = false
-        collectionView.dataSource = self
-        collectionView.delegate = self
-        collectionView.register(CandleCollectionViewCell.self, forCellWithReuseIdentifier: CandleCollectionViewCell.reuseIdentifier)
-        
-        let longPress = UILongPressGestureRecognizer(target: self, action: #selector(handleLongPress(_:)))
-        collectionView.addGestureRecognizer(longPress)
-    }
-
-    @objc func handleLongPress(_ gesture: UILongPressGestureRecognizer) {
-        guard gesture.state == .began else { return }
-        let point = gesture.location(in: collectionView)
-        guard let indexPath = collectionView.indexPathForItem(at: point) else { return }
-        onLongPressCandle?(indexPath.item)
+    func bindChartCollectionEvents() {
+        candleCollectionView.onSelectCandle = { [weak self] index in
+            self?.onSelectCandle?(index)
+        }
+        candleCollectionView.onLongPressCandle = { [weak self] index in
+            self?.onLongPressCandle?(index)
+        }
     }
 }
 
@@ -227,15 +216,11 @@ private extension ChartView {
     func applyDisplayMode() {
         switch displayMode {
         case .candles:
-            collectionView.isHidden = false
+            candleCollectionView.isHidden = false
             lineChartView.isHidden = true
-            candlesModeButton.alpha = 1
-            lineModeButton.alpha = 0.45
         case .line:
-            collectionView.isHidden = true
+            candleCollectionView.isHidden = true
             lineChartView.isHidden = false
-            candlesModeButton.alpha = 0.45
-            lineModeButton.alpha = 1
         }
     }
     

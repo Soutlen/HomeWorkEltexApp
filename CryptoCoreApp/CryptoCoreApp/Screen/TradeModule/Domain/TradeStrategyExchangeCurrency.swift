@@ -7,18 +7,22 @@
 
 import Foundation
 
-protocol TradeStrategyExchangeCurrencyProtocol {
-    func choiseAction(price: Double, portfoilio: Portfolio, priceGenerator: Double) -> TradeAction
-}
-
-struct TradeStrategyExchangeCurrency: TradeStrategyExchangeCurrencyProtocol {
-    func choiseAction(price: Double, portfoilio: Portfolio, priceGenerator: Double) -> TradeAction {
-        if portfoilio.balanceBTC > 0 {
-            guard let buyPrice = portfoilio.buyPrice else { return .hold }
-            return price >= buyPrice * 1.2 ? .sell : .hold
-        } else {
-            return price < priceGenerator ? .buy : .hold
+final class TradeStrategyExchangeCurrency {
+    func chooseAction(
+        price: Double,
+        baseBalance: Double,
+        counterBalance: Double,
+        buyPrice: Double?,
+        priceAnchor: Double
+    ) -> TradeAction {
+        if baseBalance > 0 {
+            let reference = buyPrice ?? priceAnchor
+            return price >= reference * 1.02 ? .sell : .hold
         }
+        if counterBalance > 0, price <= priceAnchor * 0.98 {
+            return .buy
+        }
+        return .hold
     }
 }
 

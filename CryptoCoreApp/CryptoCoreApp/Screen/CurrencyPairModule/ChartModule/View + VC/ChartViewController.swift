@@ -47,9 +47,9 @@ extension ChartViewController: ChartViewInput {
         contentView.updateCandles(candles)
     }
 
-    func showSelectedCandle(_ candle: CandleModel) {
+    func showSelectedCandle(_ candle: CandleModel, at index: Int) {
         contentView.updateSelectedCandleInfo(candle)
-        contentView.updateSelectedIndex(candle.id)
+        contentView.updateSelectedIndex(index)
     }
 
     func showRecommendation(_ action: TradeAction) {

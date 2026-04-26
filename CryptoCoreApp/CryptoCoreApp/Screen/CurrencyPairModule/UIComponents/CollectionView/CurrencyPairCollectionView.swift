@@ -8,7 +8,7 @@
 import UIKit
 
 final class CurrencyPairCollectionView: UICollectionView {
-    private var currencies: [CurrencyModel] = []
+    private(set) var currencies: [CurrencyModel] = []
 
     weak var presenter: CurrencyPairScreenPresenterInput?
     
@@ -50,7 +50,7 @@ private extension CurrencyPairCollectionView {
         
         addSubviews()
         setupLabel()
-        setupConstraits()
+        setupConstraints()
     }
     
     func addSubviews() {
@@ -72,51 +72,13 @@ private extension CurrencyPairCollectionView {
         placeholderLabel.isHidden = true
     }
     
-    func setupConstraits() {
+    func setupConstraints() {
         placeholderLabel.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
             placeholderLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
             placeholderLabel.centerYAnchor.constraint(equalTo: centerYAnchor),
         ])
-    }
-}
-
-extension CurrencyPairCollectionView: UICollectionViewDataSource {
-    func collectionView(
-        _ collectionView: UICollectionView,
-        numberOfItemsInSection section: Int
-    ) -> Int {
-        return currencies.count
-    }
-
-    func collectionView(
-        _ collectionView: UICollectionView,
-        cellForItemAt indexPath: IndexPath
-    ) -> UICollectionViewCell {
-        guard let cell = dequeueReusableCell(
-            withReuseIdentifier: CurrencyPairCollectionViewCell.reuseIdentifier,
-            for: indexPath
-        ) as? CurrencyPairCollectionViewCell else { fatalError("Unexpected cell type") }
-
-        let currency = currencies[indexPath.item]
-        cell.configure(currency: currency)
-        cell.delegate = self
-        return cell
-    }
-}
-
-extension CurrencyPairCollectionView: UICollectionViewDelegate {
-    func collectionView(
-        _ collectionView: UICollectionView,
-        didSelectItemAt indexPath: IndexPath
-    ) {
-        guard indexPath.item < currencies.count else { return }
-
-        let currency = currencies[indexPath.item]
-        presenter?.chooseCurrency(currency)
-        
-        collectionView.deselectItem(at: indexPath, animated: true)
     }
 }
 
