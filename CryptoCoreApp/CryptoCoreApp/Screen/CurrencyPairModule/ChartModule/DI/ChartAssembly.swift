@@ -8,7 +8,7 @@
 import UIKit
 
 enum ChartAssembly {
-    static func makeChart(base: String, counter: String) -> UIViewController {
+    static func makeChart(base: CurrencyCode, counter: CurrencyCode) -> UIViewController {
         let presenter = ChartPresenter(base: base, counter: counter)
         let viewController = ChartViewController(output: presenter)
         presenter.view = viewController

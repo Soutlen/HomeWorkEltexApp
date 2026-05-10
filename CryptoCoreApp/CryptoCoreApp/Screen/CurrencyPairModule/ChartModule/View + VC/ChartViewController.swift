@@ -55,8 +55,8 @@ extension ChartViewController: ChartViewInput {
     func showRecommendation(_ action: TradeAction) {
         contentView.updateRecommendation(action)
     }
-
-    func showPairTitle(base: String, counter: String) {
+    
+    func showPairTitle(base: CurrencyCode, counter: CurrencyCode) {
         contentView.updatePairTitle(base: base, counter: counter)
     }
 }

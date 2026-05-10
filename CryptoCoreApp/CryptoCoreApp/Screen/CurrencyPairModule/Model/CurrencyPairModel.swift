@@ -38,11 +38,9 @@ final class CurrencyPairModelGenerator {
 
     private static func randomCurrency() -> String {
         let length = Int.random(in: 3...4)
-        let code = (0..<length)
-            .map { _ in letters.randomElement()! }
-            .map { String($0) }
+        return (0..<length)
+            .map { _ in String(letters[Int.random(in: 0..<letters.count)]) }
             .joined()
-        return code
     }
 
     static func generateCurrencies(count: Int) -> [CurrencyModel] {

@@ -7,9 +7,9 @@
 
 import Foundation
 
-struct BotPair {
-    let base: String
-    let counter: String
+struct BotPair: Hashable {
+    let base: CurrencyCode
+    let counter: CurrencyCode
 }
 
 struct BotIdentity {

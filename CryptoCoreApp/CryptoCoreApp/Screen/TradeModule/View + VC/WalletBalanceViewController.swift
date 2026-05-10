@@ -11,8 +11,8 @@ final class WalletBalanceViewController: UIViewController {
     private let wallet: Wallet
     private let tableView = UITableView(frame: .zero, style: .insetGrouped)
 
-    private var balanceRows: [(code: String, value: Double)] = []
-    private var creditRows: [(code: String, value: Double)] = []
+    private var balanceRows: [(code: CurrencyCode, value: Double)] = []
+    private var creditRows: [(code: CurrencyCode, value: Double)] = []
 
     init(wallet: Wallet) {
         self.wallet = wallet
@@ -58,20 +58,13 @@ final class WalletBalanceViewController: UIViewController {
         let balances = wallet.getBalance()
         let credits = wallet.getCredit()
         
-        var newBalanceRows: [(code: String, value: Double)] = []
+        balanceRows = balances
+            .sorted { $0.key.rawValue < $1.key.rawValue}
+            .map { (code: $0.key, value: $0.value) }
         
-        for key in balances.keys.sorted() {
-            newBalanceRows.append((code: key, value: balances[key] ?? 0))
-        }
-        
-        var newCreditRows: [(code: String, value: Double)] = []
-        
-        for key in credits.keys.sorted() {
-            newCreditRows.append((code: key, value: credits[key] ?? 0))
-        }
-        
-        balanceRows = newBalanceRows
-        creditRows = newCreditRows
+        creditRows = credits
+            .sorted { $0.key.rawValue < $1.key.rawValue }
+            .map { (code: $0.key, value: $0.value) }
         tableView.reloadData()
     }
 }
@@ -96,11 +89,11 @@ extension WalletBalanceViewController: UITableViewDataSource {
 
         if indexPath.section == 0 {
             let row = balanceRows[indexPath.row]
-            cell.textLabel?.text = row.code
+            cell.textLabel?.text = row.code.rawValue
             cell.detailTextLabel?.text = String(format: "%.2f", row.value)
         } else {
             let row = creditRows[indexPath.row]
-            cell.textLabel?.text = row.code
+            cell.textLabel?.text = row.code.rawValue
             cell.detailTextLabel?.text = String(format: "%.2f", row.value)
         }
 

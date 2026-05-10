@@ -32,18 +32,16 @@ final class CurrencyPairScreenPresenter {
     private var selectedSlot: CurrencyPairSlot?
     private var currencyFilter: CurrencyType?
     private var isShowingOnlyFavorites = false
+    var onPairChanged: ((CurrencyPair) -> Void)?
 
     init(currencies: [CurrencyModel]) {
+        precondition(
+            currencies.count >= 2,
+            "CurrencyPairScreenPresenter requires at least 2 currencies"
+        )
+        
         self.currencies = currencies
-        
-        if currencies.count >= 2 {
-            self.pair = CurrencyPair(base: currencies[0], counter: currencies[1])
-        } else {
-            let dummyType: CurrencyType = .crypto
-            let dummy = CurrencyModel(currency: "USD", type: dummyType, isFavorite: false)
-            self.pair = CurrencyPair(base: dummy, counter: dummy)
-        }
-        
+        self.pair = CurrencyPair(base: currencies[0], counter: currencies[1])
         self.initialPair = pair
     }
 
@@ -65,9 +63,11 @@ extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {
         case .base:
             if pair.counter.currency == currency.currency { return }
             pair = CurrencyPair(base: currency, counter: pair.counter)
+            onPairChanged?(pair)
         case .counter:
             if pair.base.currency == currency.currency { return }
             pair = CurrencyPair(base: pair.base, counter: currency)
+            onPairChanged?(pair)
         }
 
         view?.updatePair(
@@ -156,11 +156,9 @@ extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {
     }
     
     func randomizePairAndActivateTrading() {
-        guard currencies.count >= 2 else { return }
-        var indices = Array(currencies.indices)
-        let i = indices.remove(at: Int.random(in: 0..<indices.count))
-        let j = indices.randomElement()!
-        pair = CurrencyPair(base: currencies[i], counter: currencies[j])
+        let picked = Array(currencies.shuffled().prefix(2))
+        guard picked.count == 2 else { return }
+        pair = CurrencyPair(base: picked[0], counter: picked[1])
         let rate = Double.random(in: 0.1...1000)
         selectedSlot = nil
         view?.updatePair(base: pair.base.currency, counter: pair.counter.currency)

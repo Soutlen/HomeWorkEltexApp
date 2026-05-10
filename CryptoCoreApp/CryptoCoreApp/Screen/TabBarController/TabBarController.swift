@@ -34,7 +34,14 @@ private extension TabBarController {
             selectedImage: nil
         )
         
-        viewControllers = [ tradeNav, pairNav ]
+        let p2pNav = UINavigationController(rootViewController: P2PAssembly.makeP2PScreen())
+        
+        p2pNav.tabBarItem = UITabBarItem(
+            title: "P2P",
+            image: UIImage(systemName: "arrow.left.arrow.right.circle"),
+            selectedImage: nil
+        )
+        viewControllers = [tradeNav, pairNav, p2pNav]
         
         tabBar.tintColor = .systemBlue
         tabBar.unselectedItemTintColor = .gray

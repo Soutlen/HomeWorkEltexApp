@@ -1,17 +1,11 @@
 //
-//  Portfolio.swift
+//  TradeStep.swift
 //  CryptoCoreApp
 //
 //  Created by Евгений Глоба on 4/13/26.
 //
 
 import Foundation
-
-struct Portfolio {
-    var buyPrice: Double?
-    var balanceUSD: Double
-    var balanceBTC: Double
-}
 
 enum TradeAction {
     case buy
@@ -39,4 +33,17 @@ struct TradeStep {
         self.description = description
         self.incomeDelta = incomeDelta
     }
+}
+
+struct BotDayResult {
+    let dayIndex: Int
+    let botName: String
+    let pair: BotPair
+    let baseStart: Double
+    let baseEnd: Double
+    let counterStart: Double
+    let counterEnd: Double
+    
+    var counterDelta: Double { counterEnd - counterStart }
+    var baseDelta: Double { baseEnd - baseStart }
 }

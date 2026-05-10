@@ -52,8 +52,8 @@ final class ChartView: UIView {
         candleCollectionView.configure(with: candles, selectedIndex: selectedIndex)
     }
 
-    func updatePairTitle(base: String, counter: String) {
-        pairLabel.text = "\(base)/\(counter)"
+    func updatePairTitle(base: CurrencyCode, counter: CurrencyCode) {
+        pairLabel.text = "\(base.rawValue)/\(counter.rawValue)"
     }
 
     func updateSelectedCandleInfo(_ candle: CandleModel) {

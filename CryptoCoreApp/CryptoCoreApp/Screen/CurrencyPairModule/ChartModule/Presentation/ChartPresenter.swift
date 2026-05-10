@@ -11,7 +11,7 @@ protocol ChartViewInput: AnyObject {
     func showCandles(_ candles: [CandleModel])
     func showSelectedCandle(_ candle: CandleModel, at index: Int)
     func showRecommendation(_ action: TradeAction)
-    func showPairTitle(base: String, counter: String)
+    func showPairTitle(base: CurrencyCode, counter: CurrencyCode)
 }
 
 protocol ChartViewOutput: AnyObject {
@@ -23,16 +23,16 @@ protocol ChartViewOutput: AnyObject {
 final class ChartPresenter: ChartViewOutput {
     weak var view: ChartViewInput?
 
-    private let base: String
-    private let counter: String
+    private let base: CurrencyCode
+    private let counter: CurrencyCode
     private let recommendationStrategy: ChartRecommendationStrategyProtocol
 
     private var candles: [CandleModel] = []
     private var selectedIndex: Int = 0
 
     init(
-        base: String,
-        counter: String,
+        base: CurrencyCode,
+        counter: CurrencyCode,
         recommendationStrategy: ChartRecommendationStrategyProtocol = ChartRecommendationStrategy()
     ) {
         self.base = base

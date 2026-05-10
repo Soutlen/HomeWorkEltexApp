@@ -7,41 +7,40 @@
 
 import Foundation
 
-struct P2PPair: Equatable {
-    let send: String
-    let receive: String
+struct P2PPair: Equatable, Hashable {
+    let send: CurrencyCode
+    let receive: CurrencyCode
+    
+    init?(send: CurrencyCode, receive: CurrencyCode) {
+        guard send != receive else { return nil }
+        self.send = send
+        self.receive = receive
+    }
 }
 
-struct ApiRatesResponse: Decodable {
-    let rates: [String: Double]
+extension P2PPair {
+    static let usdRub: P2PPair = {
+        guard let pair = P2PPair(send: .usd, receive: .rub) else {
+            preconditionFailure("Default pair USD/RUB must be valid")
+        }
+        return pair
+    }()
 }
 
-struct P2POffer: Hashable {
-    let id: UUID
+struct P2POffer: Hashable, Identifiable {
+    let id: String
     let sellerName: String
     let pair: P2PPair
     let rate: Double
     let reserve: Double
 }
 
-enum P2PError: Error {
-    case noInternet
-    case parsingFailed
-    case forbidden
-    case serverError
-    case unknown
-    case insufficientBalance
-    case invalidAmount
-    
-    var message: String {
-        switch self {
-        case .noInternet: "Нет подключения к интернету."
-        case .parsingFailed: "Что-то пошло не так, попробуйте позже."
-        case .forbidden: "У вас нет прав на просмотр данного раздела."
-        case .serverError: "Ошибка сервера. Повторите позже."
-        case .unknown: "Неизвестная ошибка."
-        case .insufficientBalance: "Недостаточно средств для обмена."
-        case .invalidAmount: "Некорректная сумма."
-        }
-    }
+struct CoinbaseRatesEnvelope: Decodable {
+    let data: CoinbaseRatesData
 }
+
+struct CoinbaseRatesData: Decodable {
+    let currency: String
+    let rates: [String: String]
+}
+

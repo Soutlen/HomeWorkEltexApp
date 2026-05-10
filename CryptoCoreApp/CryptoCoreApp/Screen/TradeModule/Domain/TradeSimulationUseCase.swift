@@ -23,7 +23,7 @@ final class TradeSimulationUseCase {
 
 extension TradeSimulationUseCase: TradeSimulationUseCaseProtocol {
     func execute() -> [TradeStep] {
-        var result: [TradeStep] = []
+        var steps: [TradeStep] = []
         var stepNumber = 1
 
         let workerQueue = DispatchQueue(
@@ -35,41 +35,46 @@ extension TradeSimulationUseCase: TradeSimulationUseCaseProtocol {
         for day in 1...config.days {
             let group = DispatchGroup()
             let lock = NSLock()
-            var daySteps: [TradeStep] = []
+            var dayResult: [BotDayResult] = []
 
             for bot in bots {
                 let operations = Int.random(in: config.minOperationDay...config.maxOperationDay)
-
                 group.enter()
                 workerQueue.async {
-                    let step = bot.runDaySync(day: day, operations: operations)
-
+                    let result = bot.runDaySync(day: day, operations: operations)
                     lock.lock()
-                    daySteps.append(step)
+                    dayResult.append(result)
                     lock.unlock()
-
                     group.leave()
                 }
             }
 
             group.wait()
+            let sorted = dayResult.sorted { $0.botName < $1.botName }
 
-            let sorted = daySteps.sorted { $0.description < $1.description }
-
-            for item in sorted {
-                result.append(
-                    TradeStep(
-                        step: stepNumber,
-                        action: item.action,
-                        price: item.price,
-                        description: item.description,
-                        incomeDelta: item.incomeDelta
+            for result in sorted {
+                    steps.append(
+                        TradeStepFormatter.makeStep(stepNumber: stepNumber, from: result)
                     )
-                )
                 stepNumber += 1
             }
         }
 
-        return result
+        return steps
+    }
+}
+
+enum TradeStepFormatter {
+    static func makeStep(stepNumber: Int, from result: BotDayResult) -> TradeStep {
+        let income = result.counterDelta
+        let incomeText = String(format: "%+.0f", income)
+        let description = "\(result.botName) (\(result.pair.base)-\(result.pair.counter)), day = \(result.dayIndex), income = \(incomeText) \(result.pair.counter)"
+        return TradeStep(
+            step: stepNumber,
+            action: income >= 0 ? .buy : .sell,
+            price: 0,
+            description: description,
+            incomeDelta: income
+        )
     }
 }
