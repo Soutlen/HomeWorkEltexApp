@@ -19,7 +19,6 @@
 		D12FC1B62F9D29A900632B29 /* Wallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1B52F9D29A900632B29 /* Wallet.swift */; };
 		D12FC1B82F9D3C9300632B29 /* WalletBalanceViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1B72F9D3C9300632B29 /* WalletBalanceViewController.swift */; };
 		D12FC1BF2F9E5F1600632B29 /* P2PModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1BE2F9E5F1600632B29 /* P2PModels.swift */; };
-		D12FC1C32F9E5F2700632B29 /* P2PPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1C22F9E5F2700632B29 /* P2PPresenter.swift */; };
 		D12FC1C52F9E5F2F00632B29 /* P2PViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1C42F9E5F2F00632B29 /* P2PViewController.swift */; };
 		D12FC1C72F9E5F3700632B29 /* P2PView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1C62F9E5F3700632B29 /* P2PView.swift */; };
 		D12FC1CC2FA7719000632B29 /* P2POfferCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1CB2FA7719000632B29 /* P2POfferCell.swift */; };
@@ -48,6 +47,15 @@
 		D12FC20B2FB1D22600632B29 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC20A2FB1D22600632B29 /* SettingsViewController.swift */; };
 		D12FC20E2FB1D24400632B29 /* SettingsAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC20D2FB1D24400632B29 /* SettingsAssembly.swift */; };
 		D12FC2102FB1D2F600632B29 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC20F2FB1D2F600632B29 /* AppRouter.swift */; };
+		D12FC2122FB1ECDF00632B29 /* P2PContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2112FB1ECDF00632B29 /* P2PContent.swift */; };
+		D12FC2142FB1ED4700632B29 /* SellerInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2132FB1ED4700632B29 /* SellerInfo.swift */; };
+		D12FC2172FB1EEC000632B29 /* P2PViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2162FB1EEC000632B29 /* P2PViewModel.swift */; };
+		D12FC2192FB1F00D00632B29 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2182FB1F00D00632B29 /* Coordinator.swift */; };
+		D12FC21C2FB1F02F00632B29 /* P2PCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC21B2FB1F02F00632B29 /* P2PCoordinator.swift */; };
+		D12FC2202FB1F0A700632B29 /* SellerInfoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC21F2FB1F0A700632B29 /* SellerInfoViewModel.swift */; };
+		D12FC2232FB1F0C900632B29 /* SellerInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2222FB1F0C900632B29 /* SellerInfoView.swift */; };
+		D12FC2252FB1F0F300632B29 /* SellerInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2242FB1F0F300632B29 /* SellerInfoViewController.swift */; };
+		D12FC2282FB1F12400632B29 /* SellerInfoAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2272FB1F12400632B29 /* SellerInfoAssembly.swift */; };
 		D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */; };
 		D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8ADA2F8D1FA80067F761 /* SceneDelegate.swift */; };
 		D1DC8AE02F8D1FA80067F761 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */; };
@@ -106,7 +114,6 @@
 		D12FC1B52F9D29A900632B29 /* Wallet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wallet.swift; sourceTree = "<group>"; };
 		D12FC1B72F9D3C9300632B29 /* WalletBalanceViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletBalanceViewController.swift; sourceTree = "<group>"; };
 		D12FC1BE2F9E5F1600632B29 /* P2PModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PModels.swift; sourceTree = "<group>"; };
-		D12FC1C22F9E5F2700632B29 /* P2PPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PPresenter.swift; sourceTree = "<group>"; };
 		D12FC1C42F9E5F2F00632B29 /* P2PViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PViewController.swift; sourceTree = "<group>"; };
 		D12FC1C62F9E5F3700632B29 /* P2PView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PView.swift; sourceTree = "<group>"; };
 		D12FC1CB2FA7719000632B29 /* P2POfferCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2POfferCell.swift; sourceTree = "<group>"; };
@@ -135,6 +142,15 @@
 		D12FC20A2FB1D22600632B29 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		D12FC20D2FB1D24400632B29 /* SettingsAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAssembly.swift; sourceTree = "<group>"; };
 		D12FC20F2FB1D2F600632B29 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		D12FC2112FB1ECDF00632B29 /* P2PContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PContent.swift; sourceTree = "<group>"; };
+		D12FC2132FB1ED4700632B29 /* SellerInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SellerInfo.swift; sourceTree = "<group>"; };
+		D12FC2162FB1EEC000632B29 /* P2PViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PViewModel.swift; sourceTree = "<group>"; };
+		D12FC2182FB1F00D00632B29 /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
+		D12FC21B2FB1F02F00632B29 /* P2PCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PCoordinator.swift; sourceTree = "<group>"; };
+		D12FC21F2FB1F0A700632B29 /* SellerInfoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SellerInfoViewModel.swift; sourceTree = "<group>"; };
+		D12FC2222FB1F0C900632B29 /* SellerInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SellerInfoView.swift; sourceTree = "<group>"; };
+		D12FC2242FB1F0F300632B29 /* SellerInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SellerInfoViewController.swift; sourceTree = "<group>"; };
+		D12FC2272FB1F12400632B29 /* SellerInfoAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SellerInfoAssembly.swift; sourceTree = "<group>"; };
 		D166DF822F8B7DD70090F6DC /* CryptoCoreApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CryptoCoreApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -344,10 +360,12 @@
 		D12FC1B92F9E5ED100632B29 /* P2PModule */ = {
 			isa = PBXGroup;
 			children = (
+				D12FC21D2FB1F09800632B29 /* SellerInfoModule */,
+				D12FC21A2FB1F02300632B29 /* Coordinator */,
+				D12FC2152FB1EE3700632B29 /* ViewModel */,
 				D12FC1D02FA7864600632B29 /* DI */,
 				D12FC1CD2FA771A100632B29 /* UIComponents */,
 				D12FC1BD2F9E5EFB00632B29 /* View+VC */,
-				D12FC1BC2F9E5EED00632B29 /* Presentation */,
 				D12FC1BB2F9E5EE800632B29 /* Domain */,
 				D12FC1BA2F9E5EE100632B29 /* Model */,
 			);
@@ -359,6 +377,8 @@
 			children = (
 				D12FC1BE2F9E5F1600632B29 /* P2PModels.swift */,
 				D12FC1E52FAB8E4500632B29 /* CurrencyCode.swift */,
+				D12FC2112FB1ECDF00632B29 /* P2PContent.swift */,
+				D12FC2132FB1ED4700632B29 /* SellerInfo.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -370,14 +390,6 @@
 				D12FC1D92FA8EDB600632B29 /* ExchangeService.swift */,
 			);
 			path = Domain;
-			sourceTree = "<group>";
-		};
-		D12FC1BC2F9E5EED00632B29 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				D12FC1C22F9E5F2700632B29 /* P2PPresenter.swift */,
-			);
-			path = Presentation;
 			sourceTree = "<group>";
 		};
 		D12FC1BD2F9E5EFB00632B29 /* View+VC */ = {
@@ -525,6 +537,57 @@
 			path = DI;
 			sourceTree = "<group>";
 		};
+		D12FC2152FB1EE3700632B29 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC2162FB1EEC000632B29 /* P2PViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		D12FC21A2FB1F02300632B29 /* Coordinator */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC21B2FB1F02F00632B29 /* P2PCoordinator.swift */,
+			);
+			path = Coordinator;
+			sourceTree = "<group>";
+		};
+		D12FC21D2FB1F09800632B29 /* SellerInfoModule */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC2262FB1F10E00632B29 /* DI */,
+				D12FC2212FB1F0BC00632B29 /* View+VC */,
+				D12FC21E2FB1F09F00632B29 /* Presentation */,
+			);
+			path = SellerInfoModule;
+			sourceTree = "<group>";
+		};
+		D12FC21E2FB1F09F00632B29 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC21F2FB1F0A700632B29 /* SellerInfoViewModel.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		D12FC2212FB1F0BC00632B29 /* View+VC */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC2222FB1F0C900632B29 /* SellerInfoView.swift */,
+				D12FC2242FB1F0F300632B29 /* SellerInfoViewController.swift */,
+			);
+			path = "View+VC";
+			sourceTree = "<group>";
+		};
+		D12FC2262FB1F10E00632B29 /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC2272FB1F12400632B29 /* SellerInfoAssembly.swift */,
+			);
+			path = DI;
+			sourceTree = "<group>";
+		};
 		D166DF792F8B7DD70090F6DC = {
 			isa = PBXGroup;
 			children = (
@@ -589,6 +652,7 @@
 				D1DC8AEE2F8D21530067F761 /* CurrencyPairModule */,
 				D12FC1CE2FA7861600632B29 /* AppServices.swift */,
 				D12FC20F2FB1D2F600632B29 /* AppRouter.swift */,
+				D12FC2182FB1F00D00632B29 /* Coordinator.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -783,7 +847,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */,
+				D12FC2232FB1F0C900632B29 /* SellerInfoView.swift in Sources */,
 				D12FC1A92F969C0C00632B29 /* SplashScreenView.swift in Sources */,
+				D12FC2192FB1F00D00632B29 /* Coordinator.swift in Sources */,
 				D1DC8AEA2F8D20270067F761 /* ThemeSize.swift in Sources */,
 				D1DC8B242F8D30210067F761 /* TradeScreenViewController.swift in Sources */,
 				D1DC8B312F8D33460067F761 /* ChartView.swift in Sources */,
@@ -791,6 +857,7 @@
 				D12FC1CC2FA7719000632B29 /* P2POfferCell.swift in Sources */,
 				D12FC1A12F96990000632B29 /* SplashScreenViewController.swift in Sources */,
 				D12FC1F22FB0455000632B29 /* AuthMode.swift in Sources */,
+				D12FC2122FB1ECDF00632B29 /* P2PContent.swift in Sources */,
 				D12FC1AE2F9B275F00632B29 /* CurrencyPairCollectionView + Delegate.swift in Sources */,
 				D12FC1E12FAA3E2400632B29 /* NetworkError.swift in Sources */,
 				D1DC8AE82F8D20060067F761 /* ThemePalette.swift in Sources */,
@@ -799,9 +866,14 @@
 				D1DC8B102F8D22BC0067F761 /* CurrencyPairScreenPresenter.swift in Sources */,
 				D1DC8B262F8D30300067F761 /* TradeScreenView.swift in Sources */,
 				D1DC8B362F8D33680067F761 /* CandleModel.swift in Sources */,
+				D12FC2202FB1F0A700632B29 /* SellerInfoViewModel.swift in Sources */,
+				D12FC2142FB1ED4700632B29 /* SellerInfo.swift in Sources */,
+				D12FC2172FB1EEC000632B29 /* P2PViewModel.swift in Sources */,
 				D12FC1F02FB0451E00632B29 /* AuthCredentials.swift in Sources */,
 				D12FC1B22F9CFC4000632B29 /* TradingConfig.swift in Sources */,
+				D12FC2252FB1F0F300632B29 /* SellerInfoViewController.swift in Sources */,
 				D1DC8B162F8D2F950067F761 /* TradeStep.swift in Sources */,
+				D12FC21C2FB1F02F00632B29 /* P2PCoordinator.swift in Sources */,
 				D12FC1EC2FB0447A00632B29 /* AuthError.swift in Sources */,
 				D12FC1B62F9D29A900632B29 /* Wallet.swift in Sources */,
 				D1DC8B392F8D33860067F761 /* CandleView.swift in Sources */,
@@ -828,6 +900,7 @@
 				D12FC1DA2FA8EDB600632B29 /* ExchangeService.swift in Sources */,
 				D1DC8B402F8D3AF80067F761 /* CandelCollectionViewCell.swift in Sources */,
 				D1DC8B022F8D22190067F761 /* CurrencyFullListViewController.swift in Sources */,
+				D12FC2282FB1F12400632B29 /* SellerInfoAssembly.swift in Sources */,
 				D1DC8AE42F8D1FCE0067F761 /* Theme.swift in Sources */,
 				D1DC8B002F8D22070067F761 /* CurrencyShortPickerViewController.swift in Sources */,
 				D12FC1FF2FB1CF1100632B29 /* AuthView.swift in Sources */,
@@ -846,7 +919,6 @@
 				D12FC1FC2FB1CE5100632B29 /* AuthService.swift in Sources */,
 				D1DC8B332F8D33510067F761 /* ChartAssembly.swift in Sources */,
 				D12FC1B82F9D3C9300632B29 /* WalletBalanceViewController.swift in Sources */,
-				D12FC1C32F9E5F2700632B29 /* P2PPresenter.swift in Sources */,
 				D12FC1B02F9C6D6800632B29 /* ChartCollectionView.swift in Sources */,
 				D1DC8B0D2F8D228C0067F761 /* CurrencyPairScreenView.swift in Sources */,
 				D12FC2042FB1D0A000632B29 /* AuthPresenter.swift in Sources */,

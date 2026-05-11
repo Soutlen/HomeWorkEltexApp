@@ -6,12 +6,16 @@
 //
 
 import UIKit
-
 final class TabBarController: UITabBarController {
     
+    private let p2pNavigationController: UINavigationController
     private let onLogout: () -> Void
     
-    init(onLogout: @escaping () -> Void) {
+    init(
+        p2pNavigationController: UINavigationController,
+        onLogout: @escaping () -> Void
+    ) {
+        self.p2pNavigationController = p2pNavigationController
         self.onLogout = onLogout
         super.init(nibName: nil, bundle: nil)
     }
@@ -19,12 +23,12 @@ final class TabBarController: UITabBarController {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTabBar()
     }
 }
-
 private extension TabBarController {
     func setupTabBar() {
         let pairNav = UINavigationController(
@@ -45,10 +49,7 @@ private extension TabBarController {
             selectedImage: nil
         )
         
-        let p2pNav = UINavigationController(
-            rootViewController: P2PAssembly.makeP2PScreen()
-        )
-        p2pNav.tabBarItem = UITabBarItem(
+        p2pNavigationController.tabBarItem = UITabBarItem(
             title: "P2P",
             image: UIImage(systemName: "arrow.left.arrow.right.circle"),
             selectedImage: nil
@@ -57,6 +58,7 @@ private extension TabBarController {
         let settingsVC = SettingsAssembly.make { [weak self] in
             self?.onLogout()
         }
+        
         let settingsNav = UINavigationController(rootViewController: settingsVC)
         settingsNav.tabBarItem = UITabBarItem(
             title: "Настройки",
@@ -64,7 +66,7 @@ private extension TabBarController {
             selectedImage: nil
         )
         
-        viewControllers = [tradeNav, pairNav, p2pNav, settingsNav]
+        viewControllers = [tradeNav, pairNav, p2pNavigationController, settingsNav]
         
         tabBar.tintColor = .systemBlue
         tabBar.unselectedItemTintColor = .gray

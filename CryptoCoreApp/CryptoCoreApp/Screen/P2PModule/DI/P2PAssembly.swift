@@ -8,18 +8,22 @@
 import UIKit
 
 enum P2PAssembly {
-    static func makeP2PScreen() -> UIViewController {
-        let apiRequest: ApiRequestProtocol = ApiRequest()
-        let offerBuilder: OfferBuilderProtocol = OfferBuilder()
-        let exchangeService: ExchangeServiceProtocol = ExchangeService()
-
-        let presenter = P2PPresenter(
+    static func makeP2PTab() -> (UINavigationController, P2PCoordinator) {
+        let navigationController = UINavigationController()
+        
+        let dependencies = P2PDependencies(
             wallet: AppServices.wallet,
-            apiRequest: apiRequest,
-            offerBuilder: offerBuilder,
-            exchangeService: exchangeService
+            apiRequest: ApiRequest(),
+            offerBuilder: OfferBuilder(),
+            exchangeService: ExchangeService()
         )
-
-        return P2PViewController(presenter: presenter)
+        
+        let coordinator = P2PCoordinator(
+            navigationController: navigationController,
+            dependencies: dependencies
+        )
+        coordinator.start()
+        
+        return (navigationController, coordinator)
     }
 }

@@ -6,10 +6,11 @@
 //
 
 import UIKit
-
 final class AppRouter {
     private let window: UIWindow
     private let authStore: AuthStoreProtocol
+    
+    private var p2pCoordinator: P2PCoordinator?
     
     init(window: UIWindow, authStore: AuthStoreProtocol) {
         self.window = window
@@ -38,13 +39,20 @@ private extension AppRouter {
     }
     
     func showMain() {
-        let tabBar = TabBarController(onLogout: { [weak self] in
-            self?.logout()
-        })
+        let (p2pNav, p2pCoordinator) = P2PAssembly.makeP2PTab()
+        self.p2pCoordinator = p2pCoordinator
+        
+        let tabBar = TabBarController(
+            p2pNavigationController: p2pNav,
+            onLogout: { [weak self] in
+                self?.logout()
+            }
+        )
         setRoot(tabBar, animated: true)
     }
     
     func logout() {
+        p2pCoordinator = nil
         authStore.clear()
         showAuth()
     }
