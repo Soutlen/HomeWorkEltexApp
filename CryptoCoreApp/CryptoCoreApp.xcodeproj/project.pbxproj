@@ -34,6 +34,20 @@
 		D12FC1E32FAA502F00632B29 /* ExchangeError.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1E22FAA502F00632B29 /* ExchangeError.swift */; };
 		D12FC1E62FAB8E4500632B29 /* CurrencyCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1E52FAB8E4500632B29 /* CurrencyCode.swift */; };
 		D12FC1EA2FB0128F00632B29 /* CoinbaseRatesMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1E92FB0128F00632B29 /* CoinbaseRatesMapper.swift */; };
+		D12FC1EC2FB0447A00632B29 /* AuthError.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1EB2FB0447A00632B29 /* AuthError.swift */; };
+		D12FC1F02FB0451E00632B29 /* AuthCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1EF2FB0451E00632B29 /* AuthCredentials.swift */; };
+		D12FC1F22FB0455000632B29 /* AuthMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1F12FB0455000632B29 /* AuthMode.swift */; };
+		D12FC1F52FB047A200632B29 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1F42FB047A200632B29 /* KeychainHelper.swift */; };
+		D12FC1F72FB1CC1800632B29 /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1F62FB1CC1800632B29 /* AuthStore.swift */; };
+		D12FC1FA2FB1CD7600632B29 /* CredentialsValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1F92FB1CD7600632B29 /* CredentialsValidator.swift */; };
+		D12FC1FC2FB1CE5100632B29 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1FB2FB1CE5100632B29 /* AuthService.swift */; };
+		D12FC1FF2FB1CF1100632B29 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1FE2FB1CF1100632B29 /* AuthView.swift */; };
+		D12FC2012FB1CF3300632B29 /* AuthViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2002FB1CF3300632B29 /* AuthViewController.swift */; };
+		D12FC2042FB1D0A000632B29 /* AuthPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2032FB1D0A000632B29 /* AuthPresenter.swift */; };
+		D12FC2072FB1D14C00632B29 /* AuthAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC2062FB1D14C00632B29 /* AuthAssembly.swift */; };
+		D12FC20B2FB1D22600632B29 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC20A2FB1D22600632B29 /* SettingsViewController.swift */; };
+		D12FC20E2FB1D24400632B29 /* SettingsAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC20D2FB1D24400632B29 /* SettingsAssembly.swift */; };
+		D12FC2102FB1D2F600632B29 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC20F2FB1D2F600632B29 /* AppRouter.swift */; };
 		D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */; };
 		D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8ADA2F8D1FA80067F761 /* SceneDelegate.swift */; };
 		D1DC8AE02F8D1FA80067F761 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */; };
@@ -107,6 +121,20 @@
 		D12FC1E22FAA502F00632B29 /* ExchangeError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeError.swift; sourceTree = "<group>"; };
 		D12FC1E52FAB8E4500632B29 /* CurrencyCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyCode.swift; sourceTree = "<group>"; };
 		D12FC1E92FB0128F00632B29 /* CoinbaseRatesMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinbaseRatesMapper.swift; sourceTree = "<group>"; };
+		D12FC1EB2FB0447A00632B29 /* AuthError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthError.swift; sourceTree = "<group>"; };
+		D12FC1EF2FB0451E00632B29 /* AuthCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthCredentials.swift; sourceTree = "<group>"; };
+		D12FC1F12FB0455000632B29 /* AuthMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthMode.swift; sourceTree = "<group>"; };
+		D12FC1F42FB047A200632B29 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		D12FC1F62FB1CC1800632B29 /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
+		D12FC1F92FB1CD7600632B29 /* CredentialsValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialsValidator.swift; sourceTree = "<group>"; };
+		D12FC1FB2FB1CE5100632B29 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		D12FC1FE2FB1CF1100632B29 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		D12FC2002FB1CF3300632B29 /* AuthViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewController.swift; sourceTree = "<group>"; };
+		D12FC2032FB1D0A000632B29 /* AuthPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthPresenter.swift; sourceTree = "<group>"; };
+		D12FC2062FB1D14C00632B29 /* AuthAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthAssembly.swift; sourceTree = "<group>"; };
+		D12FC20A2FB1D22600632B29 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		D12FC20D2FB1D24400632B29 /* SettingsAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAssembly.swift; sourceTree = "<group>"; };
+		D12FC20F2FB1D2F600632B29 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
 		D166DF822F8B7DD70090F6DC /* CryptoCoreApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CryptoCoreApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -364,6 +392,7 @@
 		D12FC1C82F9FB8D000632B29 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
+				D12FC1F32FB0479000632B29 /* Auth */,
 				D12FC1E42FAA503500632B29 /* Errors */,
 				D12FC1DB2FA8EDC700632B29 /* HelperNetwork */,
 				D12FC1D32FA8E18E00632B29 /* ApiRequest.swift */,
@@ -402,8 +431,98 @@
 			children = (
 				D12FC1E02FAA3E2400632B29 /* NetworkError.swift */,
 				D12FC1E22FAA502F00632B29 /* ExchangeError.swift */,
+				D12FC1EB2FB0447A00632B29 /* AuthError.swift */,
 			);
 			path = Errors;
+			sourceTree = "<group>";
+		};
+		D12FC1ED2FB044FD00632B29 /* AuthModule */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC2052FB1D14300632B29 /* DI */,
+				D12FC2022FB1D09200632B29 /* Presentation */,
+				D12FC1FD2FB1CF0400632B29 /* View+VC */,
+				D12FC1F82FB1CD6300632B29 /* Domain */,
+				D12FC1EE2FB0451100632B29 /* Model */,
+			);
+			path = AuthModule;
+			sourceTree = "<group>";
+		};
+		D12FC1EE2FB0451100632B29 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC1EF2FB0451E00632B29 /* AuthCredentials.swift */,
+				D12FC1F12FB0455000632B29 /* AuthMode.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		D12FC1F32FB0479000632B29 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC1F42FB047A200632B29 /* KeychainHelper.swift */,
+				D12FC1F62FB1CC1800632B29 /* AuthStore.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		D12FC1F82FB1CD6300632B29 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC1F92FB1CD7600632B29 /* CredentialsValidator.swift */,
+				D12FC1FB2FB1CE5100632B29 /* AuthService.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		D12FC1FD2FB1CF0400632B29 /* View+VC */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC1FE2FB1CF1100632B29 /* AuthView.swift */,
+				D12FC2002FB1CF3300632B29 /* AuthViewController.swift */,
+			);
+			path = "View+VC";
+			sourceTree = "<group>";
+		};
+		D12FC2022FB1D09200632B29 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC2032FB1D0A000632B29 /* AuthPresenter.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		D12FC2052FB1D14300632B29 /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC2062FB1D14C00632B29 /* AuthAssembly.swift */,
+			);
+			path = DI;
+			sourceTree = "<group>";
+		};
+		D12FC2082FB1D21400632B29 /* SettingsModule */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC20C2FB1D23A00632B29 /* DI */,
+				D12FC2092FB1D21E00632B29 /* View+VC */,
+			);
+			path = SettingsModule;
+			sourceTree = "<group>";
+		};
+		D12FC2092FB1D21E00632B29 /* View+VC */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC20A2FB1D22600632B29 /* SettingsViewController.swift */,
+			);
+			path = "View+VC";
+			sourceTree = "<group>";
+		};
+		D12FC20C2FB1D23A00632B29 /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				D12FC20D2FB1D24400632B29 /* SettingsAssembly.swift */,
+			);
+			path = DI;
 			sourceTree = "<group>";
 		};
 		D166DF792F8B7DD70090F6DC = {
@@ -461,12 +580,15 @@
 		D1DC8AED2F8D20490067F761 /* Screen */ = {
 			isa = PBXGroup;
 			children = (
+				D12FC2082FB1D21400632B29 /* SettingsModule */,
+				D12FC1ED2FB044FD00632B29 /* AuthModule */,
 				D1DC8AEF2F8D21620067F761 /* TabBarController */,
 				D12FC1B92F9E5ED100632B29 /* P2PModule */,
 				D12FC19F2F9698DA00632B29 /* LaunchScreenModule */,
 				D1DC8B142F8D2F810067F761 /* TradeModule */,
 				D1DC8AEE2F8D21530067F761 /* CurrencyPairModule */,
 				D12FC1CE2FA7861600632B29 /* AppServices.swift */,
+				D12FC20F2FB1D2F600632B29 /* AppRouter.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -668,6 +790,7 @@
 				D1DC8B132F8D22D50067F761 /* CurrencyPairModel.swift in Sources */,
 				D12FC1CC2FA7719000632B29 /* P2POfferCell.swift in Sources */,
 				D12FC1A12F96990000632B29 /* SplashScreenViewController.swift in Sources */,
+				D12FC1F22FB0455000632B29 /* AuthMode.swift in Sources */,
 				D12FC1AE2F9B275F00632B29 /* CurrencyPairCollectionView + Delegate.swift in Sources */,
 				D12FC1E12FAA3E2400632B29 /* NetworkError.swift in Sources */,
 				D1DC8AE82F8D20060067F761 /* ThemePalette.swift in Sources */,
@@ -676,10 +799,13 @@
 				D1DC8B102F8D22BC0067F761 /* CurrencyPairScreenPresenter.swift in Sources */,
 				D1DC8B262F8D30300067F761 /* TradeScreenView.swift in Sources */,
 				D1DC8B362F8D33680067F761 /* CandleModel.swift in Sources */,
+				D12FC1F02FB0451E00632B29 /* AuthCredentials.swift in Sources */,
 				D12FC1B22F9CFC4000632B29 /* TradingConfig.swift in Sources */,
 				D1DC8B162F8D2F950067F761 /* TradeStep.swift in Sources */,
+				D12FC1EC2FB0447A00632B29 /* AuthError.swift in Sources */,
 				D12FC1B62F9D29A900632B29 /* Wallet.swift in Sources */,
 				D1DC8B392F8D33860067F761 /* CandleView.swift in Sources */,
+				D12FC20B2FB1D22600632B29 /* SettingsViewController.swift in Sources */,
 				D12FC1EA2FB0128F00632B29 /* CoinbaseRatesMapper.swift in Sources */,
 				D1DC8AE62F8D1FEC0067F761 /* ThemeFont.swift in Sources */,
 				D1DC8AF52F8D21950067F761 /* CurrencyPairCollectionViewLayout.swift in Sources */,
@@ -687,6 +813,7 @@
 				D1DC8B4B2F91A3770067F761 /* ActionButton.swift in Sources */,
 				D1DC8B222F8D30130067F761 /* TradeScreenPresenter.swift in Sources */,
 				D1DC8B2A2F8D30610067F761 /* TradeScreenTableViewCell.swift in Sources */,
+				D12FC2072FB1D14C00632B29 /* AuthAssembly.swift in Sources */,
 				D1DC8B092F8D225D0067F761 /* CurrencyPairScreenAssembly.swift in Sources */,
 				D1DC8AF92F8D21BB0067F761 /* CurrencyPairCollectionView.swift in Sources */,
 				D1DC8B182F8D2FA90067F761 /* TradeStrategyExchangeCurrency.swift in Sources */,
@@ -703,30 +830,39 @@
 				D1DC8B022F8D22190067F761 /* CurrencyFullListViewController.swift in Sources */,
 				D1DC8AE42F8D1FCE0067F761 /* Theme.swift in Sources */,
 				D1DC8B002F8D22070067F761 /* CurrencyShortPickerViewController.swift in Sources */,
+				D12FC1FF2FB1CF1100632B29 /* AuthView.swift in Sources */,
 				D1DC8B2C2F8D30760067F761 /* TradeScreenAssembly.swift in Sources */,
 				D12FC1B42F9CFDA700632B29 /* BotIdentity.swift in Sources */,
 				D12FC1DD2FAA386B00632B29 /* Endpoint.swift in Sources */,
+				D12FC1FA2FB1CD7600632B29 /* CredentialsValidator.swift in Sources */,
 				D1DC8B2F2F8D333B0067F761 /* ChartViewController.swift in Sources */,
 				D12FC1C72F9E5F3700632B29 /* P2PView.swift in Sources */,
 				D1DC8B1E2F8D2FDD0067F761 /* TradingСurrencyBot.swift in Sources */,
 				D12FC1DF2FAA3ABB00632B29 /* CoinbaseEndpoint.swift in Sources */,
 				D1DC8B482F91A0170067F761 /* CandleGenerator.swift in Sources */,
+				D12FC2102FB1D2F600632B29 /* AppRouter.swift in Sources */,
 				D12FC1972F93FC0E00632B29 /* LineChartView.swift in Sources */,
 				D12FC1D22FA7864F00632B29 /* P2PAssembly.swift in Sources */,
+				D12FC1FC2FB1CE5100632B29 /* AuthService.swift in Sources */,
 				D1DC8B332F8D33510067F761 /* ChartAssembly.swift in Sources */,
 				D12FC1B82F9D3C9300632B29 /* WalletBalanceViewController.swift in Sources */,
 				D12FC1C32F9E5F2700632B29 /* P2PPresenter.swift in Sources */,
 				D12FC1B02F9C6D6800632B29 /* ChartCollectionView.swift in Sources */,
 				D1DC8B0D2F8D228C0067F761 /* CurrencyPairScreenView.swift in Sources */,
+				D12FC2042FB1D0A000632B29 /* AuthPresenter.swift in Sources */,
 				D1DC8AEC2F8D20370067F761 /* ThemeSpacing.swift in Sources */,
 				D12FC1AC2F9B272A00632B29 /* CurrencyPairCollectionView + DataSource.swift in Sources */,
+				D12FC2012FB1CF3300632B29 /* AuthViewController.swift in Sources */,
 				D1DC8B1C2F8D2FD00067F761 /* PriceGeneratorCurrency.swift in Sources */,
 				D1DC8B442F919E740067F761 /* ChartPresenter.swift in Sources */,
 				D1DC8B0B2F8D226D0067F761 /* CurrencyPairScreenViewController.swift in Sources */,
 				D12FC1CF2FA7861600632B29 /* AppServices.swift in Sources */,
+				D12FC1F52FB047A200632B29 /* KeychainHelper.swift in Sources */,
+				D12FC1F72FB1CC1800632B29 /* AuthStore.swift in Sources */,
 				D12FC1D82FA8ED8200632B29 /* OfferBuilder.swift in Sources */,
 				D12FC1D42FA8E18E00632B29 /* ApiRequest.swift in Sources */,
 				D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */,
+				D12FC20E2FB1D24400632B29 /* SettingsAssembly.swift in Sources */,
 				D1DC8AFB2F8D21D20067F761 /* CurrencyPairScreenFavoriteView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

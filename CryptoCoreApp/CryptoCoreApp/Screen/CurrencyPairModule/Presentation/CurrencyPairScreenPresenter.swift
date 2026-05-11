@@ -48,6 +48,10 @@ final class CurrencyPairScreenPresenter {
     private func refreshPickerList() {
         listRefreshHandler?.refreshDisplayedCurrencies()
     }
+    
+    func setInitialPair(base: CurrencyModel, counter: CurrencyModel) {
+        self.pair = CurrencyPair(base: base, counter: counter)
+    }
 }
 
 extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {

@@ -22,16 +22,7 @@ final class SplashScreenView: UIView {
     }
 
     func startIconAnimations() {
-        titleLabel.layer.removeAnimation(forKey: "rotation")
         titleLabel.layer.removeAnimation(forKey: "pulse")
-
-        let rotation = CABasicAnimation(keyPath: "transform.rotation.z")
-        rotation.fromValue = 0
-        rotation.toValue = CGFloat.pi * 2
-        rotation.duration = 2
-        rotation.repeatCount = .greatestFiniteMagnitude
-        titleLabel.layer.add(rotation, forKey: "rotation")
-
         let pulse = CABasicAnimation(keyPath: "opacity")
         pulse.fromValue = 1
         pulse.toValue = 0.5
@@ -39,6 +30,10 @@ final class SplashScreenView: UIView {
         pulse.autoreverses = true
         pulse.repeatCount = .greatestFiniteMagnitude
         titleLabel.layer.add(pulse, forKey: "pulse")
+    }
+    
+    func stopIconAnimations() {
+        titleLabel.layer.removeAllAnimations()
     }
 }
 

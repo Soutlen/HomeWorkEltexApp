@@ -92,7 +92,9 @@ private extension P2PViewController {
     func openCurrencyPicker(for slot: CurrencyPairSlot) {
         let currencies = makeCurrencies(apiOnly: presenter.apiOnly)
         let pickerPresenter = CurrencyPairScreenPresenter(currencies: currencies)
-
+        let baseModel = Self.toCurrencyModel(presenter.currentPair.send)
+        let counterModel = Self.toCurrencyModel(presenter.currentPair.receive)
+        pickerPresenter.setInitialPair(base: baseModel, counter: counterModel)
         pickerPresenter.selectSlot(slot)
         pickerPresenter.onPairChanged = { [weak self] pair in
             guard let self else { return }
@@ -100,7 +102,6 @@ private extension P2PViewController {
             self.presenter.didPickCurrency(slot: slot, code: pickedString)
             self.navigationController?.popViewController(animated: true)
         }
-
         let vc = CurrencyFullListViewController(presenter: pickerPresenter)
         vc.title = (slot == .base) ? "Отдаю" : "Получаю"
         navigationController?.pushViewController(vc, animated: true)

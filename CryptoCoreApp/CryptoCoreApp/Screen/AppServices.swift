@@ -16,4 +16,7 @@ enum AppServices {
         ],
         feeRate: TradingConfig.standard.feeRate
     )
+    
+    static let authStore: AuthStoreProtocol = KeychainAuthStore()
+    static let authService: AuthServiceProtocol = AuthService(store: authStore)
 }
