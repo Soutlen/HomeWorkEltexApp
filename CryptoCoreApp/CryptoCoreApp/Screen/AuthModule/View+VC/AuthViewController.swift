@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Combine
 
 protocol AuthViewInput: AnyObject {
     func setSubmitEnabled(_ enabled: Bool)
@@ -15,6 +16,8 @@ protocol AuthViewInput: AnyObject {
 }
 
 protocol AuthViewOutput: AnyObject {
+    var isSubmitEnabledPublisher: AnyPublisher<Bool, Never> { get }
+    
     func viewDidLoad()
     func didChangeLogin(_ login: String)
     func didChangePassword(_ password: String)
@@ -26,6 +29,7 @@ final class AuthViewController: UIViewController {
     
     private let contentView = AuthView()
     private let output: AuthViewOutput
+    private var cancellables = Set<AnyCancellable>()
     
     init(output: AuthViewOutput) {
         self.output = output
@@ -42,25 +46,49 @@ final class AuthViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        wireView()
+        bindInputs()
+        bindOutputs()
         output.viewDidLoad()
     }
+}
+
+private extension AuthViewController {
+    func bindInputs() {
+        contentView.loginPublisher
+            .sink { [weak self] login in
+                self?.output.didChangeLogin(login)
+            }
+            .store(in: &cancellables)
+        
+        contentView.passwordPublisher
+            .sink { [weak self] password in
+                self?.output.didChangePassword(password)
+            }
+            .store(in: &cancellables)
+        
+        contentView.modePublisher
+            .sink { [weak self] mode in
+                self?.output.didChangeMode(mode)
+            }
+            .store(in: &cancellables)
+        
+        contentView.submitPublisher
+            .sink { [weak self] in
+                self?.output.didTapSubmit()
+            }
+            .store(in: &cancellables)
+    }
     
-    private func wireView() {
-        contentView.onLoginChanged = { [weak self] login in
-            self?.output.didChangeLogin(login)
-        }
-        contentView.onPasswordChanged = { [weak self] password in
-            self?.output.didChangePassword(password)
-        }
-        contentView.onModeChanged = { [weak self] mode in
-            self?.output.didChangeMode(mode)
-        }
-        contentView.onSubmit = { [weak self] in
-            self?.output.didTapSubmit()
-        }
+    func bindOutputs() {
+        output.isSubmitEnabledPublisher
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] enabled in
+                self?.contentView.setSubmitEnabled(enabled)
+            }
+            .store(in: &cancellables)
     }
 }
+
 extension AuthViewController: AuthViewInput {
     func setSubmitEnabled(_ enabled: Bool) {
         contentView.setSubmitEnabled(enabled)

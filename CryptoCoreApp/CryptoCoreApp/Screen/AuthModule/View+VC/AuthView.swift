@@ -6,13 +6,27 @@
 //
 
 import UIKit
+import Combine
 
 final class AuthView: UIView {
     
-    var onLoginChanged: ((String) -> Void)?
-    var onPasswordChanged: ((String) -> Void)?
-    var onModeChanged: ((AuthMode) -> Void)?
-    var onSubmit: (() -> Void)?
+    private let loginSubject = PassthroughSubject<String, Never>()
+    private let passwordSubject = PassthroughSubject<String, Never>()
+    private let modeSubject = PassthroughSubject<AuthMode, Never>()
+    private let submitSubject = PassthroughSubject<Void, Never>()
+    
+    var loginPublisher: AnyPublisher<String, Never> {
+        loginSubject.eraseToAnyPublisher()
+    }
+    var passwordPublisher: AnyPublisher<String, Never> {
+        passwordSubject.eraseToAnyPublisher()
+    }
+    var modePublisher: AnyPublisher<AuthMode, Never> {
+        modeSubject.eraseToAnyPublisher()
+    }
+    var submitPublisher: AnyPublisher<Void, Never> {
+        submitSubject.eraseToAnyPublisher()
+    }
     
     private let titleLabel = UILabel()
     private let loginField = UITextField()
@@ -43,10 +57,11 @@ final class AuthView: UIView {
     func resetFields() {
         loginField.text = ""
         passwordField.text = ""
-        onLoginChanged?("")
-        onPasswordChanged?("")
+        loginSubject.send("")
+        passwordSubject.send("")
     }
 }
+
 private extension AuthView {
     func setupUI() {
         backgroundColor = Theme.colorDesignSystem.light
@@ -114,23 +129,23 @@ private extension AuthView {
     }
     
     @objc func loginChanged() {
-        onLoginChanged?(loginField.text ?? "")
+        loginSubject.send(loginField.text ?? "")
     }
     
     @objc func passwordChanged() {
-        onPasswordChanged?(passwordField.text ?? "")
+        passwordSubject.send(passwordField.text ?? "")
     }
     
     @objc func submitTapped() {
-        onSubmit?()
+        submitSubject.send()
     }
     
     @objc func modeChanged() {
         guard AuthMode.allCases.indices.contains(segmented.selectedSegmentIndex) else { return }
-        let mode = AuthMode.allCases[segmented.selectedSegmentIndex]
-        onModeChanged?(mode)
+        modeSubject.send(AuthMode.allCases[segmented.selectedSegmentIndex])
     }
 }
+
 extension AuthView: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         if textField == loginField {
@@ -138,7 +153,7 @@ extension AuthView: UITextFieldDelegate {
         } else {
             textField.resignFirstResponder()
             if submitButton.isEnabled {
-                onSubmit?()
+                submitSubject.send()
             }
         }
         return true
