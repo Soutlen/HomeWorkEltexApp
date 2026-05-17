@@ -26,15 +26,24 @@ final class P2PCoordinator: Coordinator {
     }
     
     func start() {
-        let vm = P2PViewModel(
-            wallet: dependencies.wallet,
-            apiRequest: dependencies.apiRequest,
+        let api = dependencies.apiRequest
+        let gateway = RatesGateway(apiRequest: api)
+        let repository = P2PRepository(
+            ratesGateway: gateway,
             offerBuilder: dependencies.offerBuilder,
+            wallet: dependencies.wallet,
             exchangeService: dependencies.exchangeService
+        )
+        let loadOffers = LoadP2POffersUseCase(repository: repository)
+        let getBalances = GetP2PBalancesUseCase(repository: repository)
+        let exchange = ExchangeP2POfferUseCase(repository: repository)
+        let vm = P2PViewModel(
+            loadOffers: loadOffers,
+            getBalances: getBalances,
+            exchange: exchange
         )
         vm.coordinator = self
         viewModel = vm
-        
         let vc = P2PViewController(viewModel: vm)
         navigationController.setViewControllers([vc], animated: false)
     }

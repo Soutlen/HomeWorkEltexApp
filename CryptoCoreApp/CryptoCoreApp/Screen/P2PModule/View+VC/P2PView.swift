@@ -58,13 +58,20 @@ final class P2PView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func render(_ content: P2PContent) {
-        sendButton.setTitle(content.pair.send.rawValue, for: .normal)
-        receiveButton.setTitle(content.pair.receive.rawValue, for: .normal)
-        offers = content.offers
-        tableView.reloadData()
-        balancesLabel.text =
-        "Баланс: \(content.pair.send) = \(String(format: "%.2f", content.sendBalance)) | \(content.pair.receive) = \(String(format: "%.2f", content.receiveBalance))"
+    func render(state: P2PScreenState) {
+        switch state {
+        case .idle:
+            setLoading(false)
+        case .loading(let content):
+            if let content { renderContent(content) }
+            setLoading(true)
+        case .loaded(let content):
+            renderContent(content)
+            setLoading(false)
+        case .error(let content, _):
+            if let content { renderContent(content) }
+            setLoading(false)
+        }
     }
     
     func setLoading(_ isLoading: Bool) {
@@ -176,6 +183,15 @@ private extension P2PView {
     @objc func pickReceive() { pickReceiveSubject.send() }
     @objc func refreshTapped() { refreshSubject.send() }
     @objc func apiOnlyChanged() { apiOnlySubject.send(apiOnlySwitch.isOn) }
+    
+    func renderContent(_ content: P2PContent) {
+        sendButton.setTitle(content.pair.send.rawValue, for: .normal)
+        receiveButton.setTitle(content.pair.receive.rawValue, for: .normal)
+        offers = content.offers
+        tableView.reloadData()
+        balancesLabel.text =
+        "Баланс: \(content.pair.send) = \(String(format: "%.2f", content.sendBalance)) | \(content.pair.receive) = \(String(format: "%.2f", content.receiveBalance))"
+    }
 }
 
 extension P2PView: UITableViewDataSource, UITableViewDelegate {

@@ -72,31 +72,18 @@ private extension P2PViewController {
     }
     
     func bindOutputs() {
-        viewModel.$content
+        viewModel.$state
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] content in
-                self?.contentView.render(content)
+            .sink { [weak self] state in
+                self?.contentView.render(state: state)
+                if case .error(_, let message) = state {
+                    self?.showAlert(title: "Ошибка", message: message)
+                }
             }
             .store(in: &cancellables)
         
-        viewModel.$isLoading
-            .removeDuplicates()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] isLoading in
-                self?.contentView.setLoading(isLoading)
-            }
-            .store(in: &cancellables)
-        
-        viewModel.$apiOnly
-            .removeDuplicates()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] apiOnly in
-                self?.contentView.setApiOnly(apiOnly)
-            }
-            .store(in: &cancellables)
-        
-        viewModel.errorPublisher
+        viewModel.validationErrorPublisher
             .receive(on: DispatchQueue.main)
             .sink { [weak self] message in
                 self?.showAlert(title: "Ошибка", message: message)
@@ -107,6 +94,14 @@ private extension P2PViewController {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] message in
                 self?.showAlert(title: "Готово", message: message)
+            }
+            .store(in: &cancellables)
+        
+        viewModel.$apiOnly
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] apiOnly in
+                self?.contentView.setApiOnly(apiOnly)
             }
             .store(in: &cancellables)
     }

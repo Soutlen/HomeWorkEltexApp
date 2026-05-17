@@ -23,50 +23,48 @@ protocol P2PCoordinatorDelegate: AnyObject {
 final class P2PViewModel {
     weak var coordinator: P2PCoordinatorDelegate?
     
-    @Published private(set) var content: P2PContent
-    @Published private(set) var isLoading: Bool = false
     @Published private(set) var apiOnly: Bool = false
-    
-    var errorPublisher: AnyPublisher<String, Never> {
-        errorSubject.eraseToAnyPublisher()
-    }
-    var successPublisher: AnyPublisher<String, Never> {
-        successSubject.eraseToAnyPublisher()
-    }
+    @Published private(set) var state: P2PScreenState = .idle
     
     private(set) var apiCurrencies: [CurrencyCode] = []
     
-    private let errorSubject = PassthroughSubject<String, Never>()
-    private let successSubject = PassthroughSubject<String, Never>()
+    private let loadOffersUseCase: LoadP2POffersUseCaseProtocol
+    private let getBalancesUseCase: GetP2PBalancesUseCaseProtocol
+    private let exchangeUseCase: ExchangeP2POfferUseCaseProtocol
     
-    private let wallet: Wallet
-    private let apiRequest: ApiRequestProtocol
-    private let offerBuilder: OfferBuilderProtocol
-    private let exchangeService: ExchangeServiceProtocol
+    private let successSubject = PassthroughSubject<String, Never>()
+    private let validationErrorSubject = PassthroughSubject<String, Never>()
+    
+    var successPublisher: AnyPublisher<String, Never> {
+        successSubject.eraseToAnyPublisher()
+    }
+    var validationErrorPublisher: AnyPublisher<String, Never> {
+        validationErrorSubject.eraseToAnyPublisher()
+    }
     
     init(
-        wallet: Wallet,
-        apiRequest: ApiRequestProtocol,
-        offerBuilder: OfferBuilderProtocol,
-        exchangeService: ExchangeServiceProtocol,
+        loadOffers: LoadP2POffersUseCaseProtocol,
+        getBalances: GetP2PBalancesUseCaseProtocol,
+        exchange: ExchangeP2POfferUseCaseProtocol,
         initialPair: P2PPair = .usdRub
     ) {
-        self.wallet = wallet
-        self.apiRequest = apiRequest
-        self.offerBuilder = offerBuilder
-        self.exchangeService = exchangeService
-        self.content = P2PContent(
+        self.loadOffersUseCase = loadOffers
+        self.getBalancesUseCase = getBalances
+        self.exchangeUseCase = exchange
+        
+        let balances = getBalances.execute(pair: initialPair)
+        let initialContent = P2PContent(
             pair: initialPair,
-            sendBalance: wallet.balance(of: initialPair.send),
-            receiveBalance: wallet.balance(of: initialPair.receive),
+            sendBalance: balances.send,
+            receiveBalance: balances.receive,
             offers: []
         )
+        self.state = .loaded(initialContent)
     }
 }
 
 extension P2PViewModel {
     func onAppear() {
-        refreshBalances()
         loadOffers()
     }
     
@@ -81,7 +79,7 @@ extension P2PViewModel {
     func pickSendTapped() {
         coordinator?.p2pDidRequestCurrencyPicker(
             slot: .base,
-            currentPair: content.pair,
+            currentPair: currentPair,
             apiOnly: apiOnly,
             apiCurrencies: apiCurrencies
         )
@@ -90,7 +88,7 @@ extension P2PViewModel {
     func pickReceiveTapped() {
         coordinator?.p2pDidRequestCurrencyPicker(
             slot: .counter,
-            currentPair: content.pair,
+            currentPair: currentPair,
             apiOnly: apiOnly,
             apiCurrencies: apiCurrencies
         )
@@ -98,17 +96,21 @@ extension P2PViewModel {
     
     func currencyPicked(slot: CurrencyPairSlot, code: CurrencyCode) {
         let candidate: P2PPair?
+        let oldPair = currentPair
         switch slot {
         case .base:
-            candidate = P2PPair(send: code, receive: content.pair.receive)
+            candidate = P2PPair(send: code, receive: oldPair.receive)
         case .counter:
-            candidate = P2PPair(send: content.pair.send, receive: code)
+            candidate = P2PPair(send: oldPair.send, receive: code)
         }
         guard let pair = candidate else {
-            errorSubject.send("Валюты должны различаться.")
+            validationErrorSubject.send("Валюты должны различаться.")
             return
         }
-        content = makeContent(pair: pair, offers: [])
+        
+        let balances = getBalancesUseCase.execute(pair: pair)
+        let emptyContent = makeContent(pair: pair, offers: [], balances: balances)
+        state = .loaded(emptyContent)
         loadOffers()
     }
     
@@ -117,11 +119,9 @@ extension P2PViewModel {
     }
     
     func offerTapped(_ offer: P2POffer) {
-        let seller = SellerInfoMockGenerator.make(
-            from: offer,
-            allOffers: content.offers
-        )
-        coordinator?.p2pDidRequestSellerInfo(seller)
+      let offers = currentContent?.offers ?? []
+      let seller = SellerInfoMockGenerator.make(from: offer, allOffers: offers)
+      coordinator?.p2pDidRequestSellerInfo(seller)
     }
     
     func exchangeRequested(for offer: P2POffer) {
@@ -131,7 +131,7 @@ extension P2PViewModel {
     func amountEntered(_ amountText: String, for offer: P2POffer) {
         let normalized = amountText.replacingOccurrences(of: ",", with: ".")
         guard let amount = Double(normalized), amount > 0 else {
-            errorSubject.send("Некорректная сумма.")
+            validationErrorSubject.send("Некорректная сумма.")
             return
         }
         executeExchange(amount: amount, offer: offer)
@@ -140,73 +140,88 @@ extension P2PViewModel {
 
 private extension P2PViewModel {
     func loadOffers() {
-        isLoading = true
-        let endpoint = CoinbaseEndpoint.exchangeRates(base: CurrencyCode.btc.rawValue)
+        let previous = currentContent
+        state = .loading(previous)
         
-        apiRequest.fetch(
-            endpoint,
-            as: CoinbaseRatesEnvelope.self
-        ) { [weak self] result in
+        let pair = currentPair
+        
+        loadOffersUseCase.execute(pair: pair) { [weak self] result in
             DispatchQueue.main.async {
                 guard let self else { return }
-                self.isLoading = false
                 switch result {
-                case .success(let envelope):
-                    self.handleRatesSuccess(envelope)
+                case .success(let data):
+                    self.apiCurrencies = data.apiCurrencies
+                    let balances = self.getBalancesUseCase.execute(pair: pair)
+                    let content = self.makeContent(
+                        pair: pair,
+                        offers: data.offers,
+                        balances: balances
+                    )
+                    self.state = .loaded(content)
+                    
                 case .failure(let error):
-                    self.handleRatesFailure(error)
+                    self.state = .error(previous, message: error.localizedDescription)
                 }
             }
         }
     }
     
-    func handleRatesSuccess(_ envelope: CoinbaseRatesEnvelope) {
-        guard let rates = CoinbaseRatesMapper.map(envelope) else {
-            content = makeContent(pair: content.pair, offers: [])
-            errorSubject.send("Не удалось разобрать ответ.")
-            return
-        }
-        apiCurrencies = rates.keys.sorted { $0.rawValue < $1.rawValue }
-        let built = offerBuilder.buildOffers(pair: content.pair, rates: rates)
-        content = makeContent(pair: content.pair, offers: built)
-        if built.isEmpty {
-            errorSubject.send("Не удалось построить офферы для пары.")
-        }
-    }
-    
-    func handleRatesFailure(_ error: Error) {
-        content = makeContent(pair: content.pair, offers: [])
-        errorSubject.send(error.localizedDescription)
-    }
-    
     func executeExchange(amount: Double, offer: P2POffer) {
-        exchangeService.exchange(
-            amountSend: amount,
-            offer: offer,
-            wallet: wallet
-        ) { [weak self] result in
+        exchangeUseCase.execute(amount: amount, offer: offer) { [weak self] result in
             DispatchQueue.main.async {
                 guard let self else { return }
                 switch result {
                 case .success:
-                    self.refreshBalances()
+                    let pair = self.currentPair
+                    let balances = self.getBalancesUseCase.execute(pair: pair)
+                    let offers = self.currentContent?.offers ?? []
+                    let content = self.makeContent(
+                        pair: pair,
+                        offers: offers,
+                        balances: balances
+                    )
+                    self.state = .loaded(content)
                     self.successSubject.send("Обмен выполнен успешно")
                 case .failure(let error):
-                    self.errorSubject.send(error.localizedDescription)
+                    self.state = .error(self.currentContent, message: error.localizedDescription)
                 }
             }
         }
     }
-    
-    func refreshBalances() {
-        content = makeContent(pair: content.pair, offers: content.offers)
+}
+
+private extension P2PViewModel {
+    var currentPair: P2PPair {
+        switch state {
+        case .loaded(let c):
+            return c.pair
+        case .loading(let c):
+            return c?.pair ?? .usdRub
+        case .error(let c, _):
+            return c?.pair ?? .usdRub
+        case .idle:
+            return .usdRub
+        }
     }
     
-    func makeContent(pair: P2PPair, offers: [P2POffer]) -> P2PContent {
+    var currentContent: P2PContent? {
+        switch state {
+        case .loaded(let c): return c
+        case .loading(let c): return c
+        case .error(let c, _): return c
+        case .idle: return nil
+        }
+    }
+    
+    func makeContent(
+        pair: P2PPair,
+        offers: [P2POffer],
+        balances: (send: Double, receive: Double)
+    ) -> P2PContent {
         P2PContent(
             pair: pair,
-            sendBalance: wallet.balance(of: pair.send),
-            receiveBalance: wallet.balance(of: pair.receive),
+            sendBalance: balances.send,
+            receiveBalance: balances.receive,
             offers: offers
         )
     }
