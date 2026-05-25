@@ -52,8 +52,8 @@ final class CurrencyPairScreenViewController: UIViewController {
         )
         
         contentView.updatePair(
-            base: presenter.pair.base.currency,
-            counter: presenter.pair.counter.currency
+            base: presenter.pair.base.currency.rawValue,
+            counter: presenter.pair.counter.currency.rawValue
         )
         contentView.updateTradingState(.empty)
         setupChartNavigation()
@@ -124,11 +124,8 @@ private extension CurrencyPairScreenViewController {
     }
     
     @objc func openChart() {
-        guard
-            let base = CurrencyCode(presenter.pair.base.currency),
-            let counter = CurrencyCode(presenter.pair.counter.currency)
-        else { return }
-        
+        let base = presenter.pair.base.currency
+        let counter = presenter.pair.counter.currency
         let vc = ChartAssembly.makeChart(base: base, counter: counter)
         navigationController?.pushViewController(vc, animated: true)
     }

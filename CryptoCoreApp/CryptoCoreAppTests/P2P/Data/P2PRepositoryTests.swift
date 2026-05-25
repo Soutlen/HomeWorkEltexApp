@@ -1,8 +1,0 @@
-//
-//  P2PRepositoryTests.swift
-//  CryptoCoreAppTests
-//
-//  Created by Евгений Глоба on 5/18/26.
-//
-
-import Foundation

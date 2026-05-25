@@ -67,8 +67,7 @@ extension P2PCoordinator: P2PCoordinatorDelegate {
         pickerPresenter.selectSlot(slot)
         pickerPresenter.onPairChanged = { [weak self] pair in
             guard let self else { return }
-            let pickedString = (slot == .base) ? pair.base.currency : pair.counter.currency
-            guard let code = CurrencyCode(pickedString) else { return }
+            let code = (slot == .base) ? pair.base.currency : pair.counter.currency
             self.viewModel?.currencyPicked(slot: slot, code: code)
             self.navigationController.popViewController(animated: true)
         }
@@ -126,7 +125,7 @@ private extension P2PCoordinator {
     static func toCurrencyModel(_ code: CurrencyCode) -> CurrencyModel {
         let raw = code.rawValue
         return CurrencyModel(
-            currency: raw,
+            currency: code,
             type: knownFiat.contains(raw) ? .fiat : .crypto,
             isFavorite: false
         )

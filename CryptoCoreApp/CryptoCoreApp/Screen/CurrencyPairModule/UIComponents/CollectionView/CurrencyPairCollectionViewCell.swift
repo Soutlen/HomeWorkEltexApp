@@ -44,7 +44,7 @@ final class CurrencyPairCollectionViewCell: UICollectionViewCell {
 
     func configure(currency: CurrencyModel) {
         self.currency = currency
-        currencyLabel.text = currency.currency
+        currencyLabel.text = currency.currency.rawValue
         updateFavoriteAppearance()
     }
     

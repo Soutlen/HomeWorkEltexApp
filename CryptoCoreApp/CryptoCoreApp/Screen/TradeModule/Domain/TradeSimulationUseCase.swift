@@ -59,7 +59,6 @@ extension TradeSimulationUseCase: TradeSimulationUseCaseProtocol {
                 stepNumber += 1
             }
         }
-
         return steps
     }
 }

@@ -13,7 +13,7 @@ protocol CurrencyPairScreenPresenterInput: AnyObject {
     func getAvailableCurrencies() -> [CurrencyModel]
     func applyCurrencyFilter(_ filter: CurrencyType?)
     func showOnlyFavorites(_ only: Bool)
-    func toggleFavorite(for currencyCode: String)
+    func toggleFavorite(for currencyCode: CurrencyCode)
     
     func popularCurrencies(limit: Int) -> [CurrencyModel]
     func clearSlotSelection()
@@ -75,8 +75,8 @@ extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {
         }
 
         view?.updatePair(
-            base: pair.base.currency,
-            counter: pair.counter.currency
+            base: pair.base.currency.rawValue,
+            counter: pair.counter.currency.rawValue
         )
         view?.updateTradingState(.empty)
         refreshPickerList()
@@ -110,7 +110,7 @@ extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {
         refreshPickerList()
     }
     
-    func toggleFavorite(for currencyCode: String) {
+    func toggleFavorite(for currencyCode: CurrencyCode) {
         guard let index = currencies.firstIndex(where: { $0.currency == currencyCode }) else { return }
         currencies[index].isFavorite.toggle()
         
@@ -130,7 +130,7 @@ extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {
         guard !available.isEmpty else { return [] }
         let favorites = available.filter(\.isFavorite)
         var result: [CurrencyModel] = []
-        var seen = Set<String>()
+        var seen = Set<CurrencyCode>()
         for c in favorites.shuffled() where result.count < limit {
             if seen.insert(c.currency).inserted {
                 result.append(c)
@@ -154,7 +154,7 @@ extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {
     func resetTradingToInitial() {
         pair = initialPair
         selectedSlot = nil
-        view?.updatePair(base: pair.base.currency, counter: pair.counter.currency)
+        view?.updatePair(base: pair.base.currency.rawValue, counter: pair.counter.currency.rawValue)
         view?.updateTradingState(.empty)
         refreshPickerList()
     }
@@ -165,7 +165,7 @@ extension CurrencyPairScreenPresenter: CurrencyPairScreenPresenterInput {
         pair = CurrencyPair(base: picked[0], counter: picked[1])
         let rate = Double.random(in: 0.1...1000)
         selectedSlot = nil
-        view?.updatePair(base: pair.base.currency, counter: pair.counter.currency)
+        view?.updatePair(base: pair.base.currency.rawValue, counter: pair.counter.currency.rawValue)
         view?.updateTradingState(.active(rate: rate))
         refreshPickerList()
     }

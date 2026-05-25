@@ -8,7 +8,7 @@
 import Foundation
 
 struct CurrencyModel: Equatable {
-    let currency: String
+    let currency: CurrencyCode
     let type: CurrencyType
     var isFavorite: Bool
 }
@@ -36,15 +36,16 @@ enum CurrencyPairScreenDisplayState: Equatable {
 final class CurrencyPairModelGenerator {
     private static let letters = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
-    private static func randomCurrency() -> String {
+    private static func randomCurrency() -> CurrencyCode {
         let length = Int.random(in: 3...4)
-        return (0..<length)
+        let code = (0..<length)
             .map { _ in String(letters[Int.random(in: 0..<letters.count)]) }
             .joined()
+        return .other(code)
     }
 
     static func generateCurrencies(count: Int) -> [CurrencyModel] {
-        var seen = Set<String>()
+        var seen = Set<CurrencyCode>()
         var result: [CurrencyModel] = []
 
         while result.count < count {
