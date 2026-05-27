@@ -65,14 +65,17 @@ final class P2PViewModel {
 
 extension P2PViewModel {
     func onAppear() {
+        AppLog.p2p.info("P2P screen appeared")
         loadOffers()
     }
     
     func refresh() {
+        AppLog.p2p.info("P2P refresh requested")
         loadOffers()
     }
     
     func setApiOnly(_ on: Bool) {
+        AppLog.p2p.info("API-only mode changed. value=\(on)")
         apiOnly = on
     }
     
@@ -95,22 +98,29 @@ extension P2PViewModel {
     }
     
     func currencyPicked(slot: CurrencyPairSlot, code: CurrencyCode) {
+        AppLog.p2p.info("Currency picked. slot=\(slot), code=\(code.rawValue)")
+
         let candidate: P2PPair?
         let oldPair = currentPair
+
         switch slot {
         case .base:
             candidate = P2PPair(send: code, receive: oldPair.receive)
         case .counter:
             candidate = P2PPair(send: oldPair.send, receive: code)
         }
+
         guard let pair = candidate else {
+            AppLog.p2p.warning("Currency pick rejected: currencies are equal. code=\(code.rawValue)")
             validationErrorSubject.send("Валюты должны различаться.")
             return
         }
-        
+
         let balances = getBalancesUseCase.execute(pair: pair)
         let emptyContent = makeContent(pair: pair, offers: [], balances: balances)
         state = .loaded(emptyContent)
+
+        AppLog.p2p.info("P2P pair changed. pair=\(pair.send.rawValue)/\(pair.receive.rawValue)")
         loadOffers()
     }
     
@@ -130,10 +140,14 @@ extension P2PViewModel {
     
     func amountEntered(_ amountText: String, for offer: P2POffer) {
         let normalized = amountText.replacingOccurrences(of: ",", with: ".")
+
         guard let amount = Double(normalized), amount > 0 else {
+            AppLog.p2p.warning("Invalid exchange amount entered. text=\(amountText)")
             validationErrorSubject.send("Некорректная сумма.")
             return
         }
+
+        AppLog.p2p.info("Valid exchange amount entered. amount=\(amount), offerId=\(offer.id)")
         executeExchange(amount: amount, offer: offer)
     }
 }
@@ -142,34 +156,44 @@ private extension P2PViewModel {
     func loadOffers() {
         let previous = currentContent
         state = .loading(previous)
-        
+
         let pair = currentPair
-        
+        AppLog.p2p.info("Load offers started. pair=\(pair.send.rawValue)/\(pair.receive.rawValue)")
+
         loadOffersUseCase.execute(pair: pair) { [weak self] result in
             DispatchQueue.main.async {
                 guard let self else { return }
+
                 switch result {
                 case .success(let data):
                     self.apiCurrencies = data.apiCurrencies
+
                     let balances = self.getBalancesUseCase.execute(pair: pair)
                     let content = self.makeContent(
                         pair: pair,
                         offers: data.offers,
                         balances: balances
                     )
+
                     self.state = .loaded(content)
-                    
+
+                    AppLog.p2p.info("Load offers succeeded. offersCount=\(data.offers.count), apiCurrenciesCount=\(data.apiCurrencies.count)")
+
                 case .failure(let error):
                     self.state = .error(previous, message: error.localizedDescription)
+                    AppLog.p2p.error("Load offers failed", error: error)
                 }
             }
         }
     }
     
     func executeExchange(amount: Double, offer: P2POffer) {
+        AppLog.p2p.info("Execute exchange requested. amount=\(amount), offerId=\(offer.id)")
+
         exchangeUseCase.execute(amount: amount, offer: offer) { [weak self] result in
             DispatchQueue.main.async {
                 guard let self else { return }
+
                 switch result {
                 case .success:
                     let pair = self.currentPair
@@ -180,10 +204,15 @@ private extension P2PViewModel {
                         offers: offers,
                         balances: balances
                     )
+
                     self.state = .loaded(content)
                     self.successSubject.send("Обмен выполнен успешно")
+
+                    AppLog.p2p.info("Exchange completed successfully. amount=\(amount), offerId=\(offer.id)")
+
                 case .failure(let error):
                     self.state = .error(self.currentContent, message: error.localizedDescription)
+                    AppLog.p2p.error("Exchange failed in ViewModel. amount=\(amount), offerId=\(offer.id)", error: error)
                 }
             }
         }

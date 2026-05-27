@@ -67,6 +67,7 @@
 		D1381EF22FC4A76000214BF1 /* P2PTestHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1381EF12FC4A76000214BF1 /* P2PTestHelper.swift */; };
 		D1381EF42FC4A8A100214BF1 /* P2PRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1381EF32FC4A8A100214BF1 /* P2PRepositoryTests.swift */; };
 		D1381EF62FC4A8E200214BF1 /* RatesGatewayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1381EF52FC4A8E200214BF1 /* RatesGatewayTests.swift */; };
+		D18494D02FC7461E008BEA00 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = D18494CF2FC7461E008BEA00 /* AppLogger.swift */; };
 		D1DC8ADD2F8D1FA80067F761 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */; };
 		D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8ADA2F8D1FA80067F761 /* SceneDelegate.swift */; };
 		D1DC8AE02F8D1FA80067F761 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */; };
@@ -185,6 +186,7 @@
 		D1381EF32FC4A8A100214BF1 /* P2PRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P2PRepositoryTests.swift; sourceTree = "<group>"; };
 		D1381EF52FC4A8E200214BF1 /* RatesGatewayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatesGatewayTests.swift; sourceTree = "<group>"; };
 		D166DF822F8B7DD70090F6DC /* CryptoCoreApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CryptoCoreApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D18494CF2FC7461E008BEA00 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
 		D1DC8AD72F8D1FA80067F761 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D1DC8AD82F8D1FA80067F761 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D1DC8AD92F8D1FA80067F761 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -448,6 +450,7 @@
 		D12FC1C82F9FB8D000632B29 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
+				D18494CE2FC7460C008BEA00 /* AppLogger */,
 				D12FC1F32FB0479000632B29 /* Auth */,
 				D12FC1E42FAA503500632B29 /* Errors */,
 				D12FC1DB2FA8EDC700632B29 /* HelperNetwork */,
@@ -726,6 +729,14 @@
 				D12FC24B2FBB5FE600632B29 /* CryptoCoreAppTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		D18494CE2FC7460C008BEA00 /* AppLogger */ = {
+			isa = PBXGroup;
+			children = (
+				D18494CF2FC7461E008BEA00 /* AppLogger.swift */,
+			);
+			path = AppLogger;
 			sourceTree = "<group>";
 		};
 		D1DC8AD62F8D1FA80067F761 /* UI */ = {
@@ -1018,6 +1029,7 @@
 				D12FC1A92F969C0C00632B29 /* SplashScreenView.swift in Sources */,
 				D12FC2192FB1F00D00632B29 /* Coordinator.swift in Sources */,
 				D1DC8AEA2F8D20270067F761 /* ThemeSize.swift in Sources */,
+				D18494D02FC7461E008BEA00 /* AppLogger.swift in Sources */,
 				D1DC8B242F8D30210067F761 /* TradeScreenViewController.swift in Sources */,
 				D1DC8B312F8D33460067F761 /* ChartView.swift in Sources */,
 				D1DC8B132F8D22D50067F761 /* CurrencyPairModel.swift in Sources */,

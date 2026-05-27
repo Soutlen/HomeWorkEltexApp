@@ -24,10 +24,19 @@ final class RatesGateway: RatesGatewayProtocol {
         completion: @escaping (Result<CoinbaseRatesEnvelope, NetworkError>) -> Void
     ) {
         let endpoint = CoinbaseEndpoint.exchangeRates(base: CurrencyCode.btc.rawValue)
-        apiRequest.fetch(
-            endpoint,
-            as: CoinbaseRatesEnvelope.self,
-            completion: completion
-        )
+
+        AppLog.network.info("Fetching Coinbase rates. base=\(CurrencyCode.btc.rawValue)")
+
+        apiRequest.fetch(endpoint, as: CoinbaseRatesEnvelope.self) { result in
+            switch result {
+            case .success(let envelope):
+                AppLog.network.info("Coinbase rates loaded. base=\(envelope.data.currency), ratesCount=\(envelope.data.rates.count)")
+
+            case .failure(let error):
+                AppLog.network.error("Failed to fetch Coinbase rates", error: error)
+            }
+
+            completion(result)
+        }
     }
 }

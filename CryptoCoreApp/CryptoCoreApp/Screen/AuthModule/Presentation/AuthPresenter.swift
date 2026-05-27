@@ -51,17 +51,26 @@ extension AuthPresenter: AuthViewOutput {
     
     func didTapSubmit() {
         let credentials = AuthCredentials(login: login, password: password)
+        
+        AppLog.auth.info("Submit tapped. mode=\(mode), loginLength=\(login.count)")
+        
         do {
             switch mode {
             case .signIn:
+                AppLog.auth.debug("Login attempt started")
                 try authService.login(credentials)
             case .signUp:
+                AppLog.auth.debug("Registration attempt started")
                 try authService.register(credentials)
             }
+            AppLog.auth.info("Authentication succeeded. mode=\(mode)")
             onAuthenticated?()
+            
         } catch let error as AuthError {
+            AppLog.auth.error("Authentication failed. mode=\(mode)", error: error)
             view?.showError(error.localizedDescription)
         } catch {
+            AppLog.auth.error("Unknown authentication error. mode=\(mode)", error: error)
             view?.showError("Неизвестная ошибка.")
         }
     }
