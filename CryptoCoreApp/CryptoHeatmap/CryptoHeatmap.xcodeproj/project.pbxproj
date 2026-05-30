@@ -6,17 +6,22 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D18494F72FCA6B61008BEA00 /* HeatmapCoin.swift in Sources */ = {isa = PBXBuildFile; fileRef = D18494F12FCA6B61008BEA00 /* HeatmapCoin.swift */; };
+		D18494F82FCA6B61008BEA00 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D18494F42FCA6B61008BEA00 /* ContentView.swift */; };
+		D18494F92FCA6B61008BEA00 /* CryptoHeatmapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D18494F52FCA6B61008BEA00 /* CryptoHeatmapApp.swift */; };
+		D18494FA2FCA6B61008BEA00 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D18494F32FCA6B61008BEA00 /* Assets.xcassets */; };
+		D18494FC2FCA6E00008BEA00 /* HeatmapGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = D18494FB2FCA6E00008BEA00 /* HeatmapGrid.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		D18494DA2FC74BFA008BEA00 /* CryptoHeatmap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CryptoHeatmap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D18494F12FCA6B61008BEA00 /* HeatmapCoin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapCoin.swift; sourceTree = "<group>"; };
+		D18494F32FCA6B61008BEA00 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D18494F42FCA6B61008BEA00 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D18494F52FCA6B61008BEA00 /* CryptoHeatmapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoHeatmapApp.swift; sourceTree = "<group>"; };
+		D18494FB2FCA6E00008BEA00 /* HeatmapGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapGrid.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		D18494DC2FC74BFA008BEA00 /* CryptoHeatmap */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CryptoHeatmap;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		D18494D72FC74BFA008BEA00 /* Frameworks */ = {
@@ -32,7 +37,7 @@
 		D18494D12FC74BFA008BEA00 = {
 			isa = PBXGroup;
 			children = (
-				D18494DC2FC74BFA008BEA00 /* CryptoHeatmap */,
+				D18494F62FCA6B61008BEA00 /* CryptoHeatmap */,
 				D18494DB2FC74BFA008BEA00 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +48,26 @@
 				D18494DA2FC74BFA008BEA00 /* CryptoHeatmap.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		D18494F22FCA6B61008BEA00 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				D18494F12FCA6B61008BEA00 /* HeatmapCoin.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		D18494F62FCA6B61008BEA00 /* CryptoHeatmap */ = {
+			isa = PBXGroup;
+			children = (
+				D18494F42FCA6B61008BEA00 /* ContentView.swift */,
+				D18494FB2FCA6E00008BEA00 /* HeatmapGrid.swift */,
+				D18494F22FCA6B61008BEA00 /* Model */,
+				D18494F32FCA6B61008BEA00 /* Assets.xcassets */,
+				D18494F52FCA6B61008BEA00 /* CryptoHeatmapApp.swift */,
+			);
+			path = CryptoHeatmap;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +84,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				D18494DC2FC74BFA008BEA00 /* CryptoHeatmap */,
 			);
 			name = CryptoHeatmap;
 			packageProductDependencies = (
@@ -109,6 +131,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D18494FA2FCA6B61008BEA00 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +142,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D18494F72FCA6B61008BEA00 /* HeatmapCoin.swift in Sources */,
+				D18494F82FCA6B61008BEA00 /* ContentView.swift in Sources */,
+				D18494FC2FCA6E00008BEA00 /* HeatmapGrid.swift in Sources */,
+				D18494F92FCA6B61008BEA00 /* CryptoHeatmapApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
