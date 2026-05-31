@@ -7,6 +7,7 @@
 
 import UIKit
 import Combine
+import SwiftUI
 
 final class AuthView: UIView {
     
@@ -14,6 +15,7 @@ final class AuthView: UIView {
     private let passwordSubject = PassthroughSubject<String, Never>()
     private let modeSubject = PassthroughSubject<AuthMode, Never>()
     private let submitSubject = PassthroughSubject<Void, Never>()
+    private let feedbackSubject = PassthroughSubject<Void, Never>()
     
     var loginPublisher: AnyPublisher<String, Never> {
         loginSubject.eraseToAnyPublisher()
@@ -28,12 +30,17 @@ final class AuthView: UIView {
         submitSubject.eraseToAnyPublisher()
     }
     
+    var feedbackPublisher: AnyPublisher<Void, Never> {
+        feedbackSubject.eraseToAnyPublisher()
+    }
+    
     private let titleLabel = UILabel()
     private let loginField = UITextField()
     private let passwordField = UITextField()
     private let submitButton = ActionButton()
     private let segmented = UISegmentedControl(items: AuthMode.allCases.map(\.title))
     private let stack = UIStackView()
+    private let feedbackButton = UIButton(type: .system)
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -82,6 +89,10 @@ private extension AuthView {
         submitButton.addTarget(self, action: #selector(submitTapped), for: .touchUpInside)
         setSubmitEnabled(false)
         
+        feedbackButton.setTitle("Не получается войти?", for: .normal)
+        feedbackButton.titleLabel?.font = Theme.fontDesignSystem.regular(size: 15)
+        feedbackButton.addTarget(self, action: #selector(feedbackTapped), for: .touchUpInside)
+        
         segmented.selectedSegmentIndex = 0
         segmented.addTarget(self, action: #selector(modeChanged), for: .valueChanged)
         
@@ -96,6 +107,7 @@ private extension AuthView {
         stack.addArrangedSubview(passwordField)
         stack.addArrangedSubview(spacer)
         stack.addArrangedSubview(submitButton)
+        stack.addArrangedSubview(feedbackButton)
         stack.addArrangedSubview(segmented)
         
         addSubview(stack)
@@ -143,6 +155,10 @@ private extension AuthView {
     @objc func modeChanged() {
         guard AuthMode.allCases.indices.contains(segmented.selectedSegmentIndex) else { return }
         modeSubject.send(AuthMode.allCases[segmented.selectedSegmentIndex])
+    }
+    
+    @objc func feedbackTapped() {
+        feedbackSubject.send()
     }
 }
 

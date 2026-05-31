@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D11ECF512FCBD4EB00491AD3 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11ECF502FCBD4EB00491AD3 /* FeedbackView.swift */; };
 		D12FC1972F93FC0E00632B29 /* LineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1962F93FC0E00632B29 /* LineChartView.swift */; };
 		D12FC19E2F96982600632B29 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D12FC19D2F96982600632B29 /* Launch Screen.storyboard */; };
 		D12FC1A12F96990000632B29 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1A02F96990000632B29 /* SplashScreenViewController.swift */; };
@@ -111,6 +112,9 @@
 		D1DC8B462F919E9B0067F761 /* ChartRecommendationStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8B452F919E9B0067F761 /* ChartRecommendationStrategy.swift */; };
 		D1DC8B482F91A0170067F761 /* CandleGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8B472F91A0170067F761 /* CandleGenerator.swift */; };
 		D1DC8B4B2F91A3770067F761 /* ActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1DC8B4A2F91A3770067F761 /* ActionButton.swift */; };
+		D1E675EE2FCAACFC0086A7E8 /* HeatmapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E675ED2FCAACFC0086A7E8 /* HeatmapView.swift */; };
+		D1E675F02FCAAD140086A7E8 /* HeatmapGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E675EF2FCAAD140086A7E8 /* HeatmapGrid.swift */; };
+		D1E675F22FCAAD2C0086A7E8 /* HeatmapCoin.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E675F12FCAAD2C0086A7E8 /* HeatmapCoin.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -124,6 +128,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D11ECF502FCBD4EB00491AD3 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
 		D12FC1962F93FC0E00632B29 /* LineChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineChartView.swift; sourceTree = "<group>"; };
 		D12FC19D2F96982600632B29 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		D12FC1A02F96990000632B29 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
@@ -231,6 +236,9 @@
 		D1DC8B452F919E9B0067F761 /* ChartRecommendationStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartRecommendationStrategy.swift; sourceTree = "<group>"; };
 		D1DC8B472F91A0170067F761 /* CandleGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandleGenerator.swift; sourceTree = "<group>"; };
 		D1DC8B4A2F91A3770067F761 /* ActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButton.swift; sourceTree = "<group>"; };
+		D1E675ED2FCAACFC0086A7E8 /* HeatmapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapView.swift; sourceTree = "<group>"; };
+		D1E675EF2FCAAD140086A7E8 /* HeatmapGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapGrid.swift; sourceTree = "<group>"; };
+		D1E675F12FCAAD2C0086A7E8 /* HeatmapCoin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapCoin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -251,6 +259,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		D11ECF4F2FCBD4D500491AD3 /* FeedbackModule */ = {
+			isa = PBXGroup;
+			children = (
+				D11ECF502FCBD4EB00491AD3 /* FeedbackView.swift */,
+			);
+			path = FeedbackModule;
+			sourceTree = "<group>";
+		};
 		D12FC1842F932E7800632B29 /* UIComponents */ = {
 			isa = PBXGroup;
 			children = (
@@ -450,7 +466,6 @@
 		D12FC1C82F9FB8D000632B29 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
-				D18494CE2FC7460C008BEA00 /* AppLogger */,
 				D12FC1F32FB0479000632B29 /* Auth */,
 				D12FC1E42FAA503500632B29 /* Errors */,
 				D12FC1DB2FA8EDC700632B29 /* HelperNetwork */,
@@ -731,14 +746,6 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		D18494CE2FC7460C008BEA00 /* AppLogger */ = {
-			isa = PBXGroup;
-			children = (
-				D18494CF2FC7461E008BEA00 /* AppLogger.swift */,
-			);
-			path = AppLogger;
-			sourceTree = "<group>";
-		};
 		D1DC8AD62F8D1FA80067F761 /* UI */ = {
 			isa = PBXGroup;
 			children = (
@@ -778,6 +785,8 @@
 		D1DC8AED2F8D20490067F761 /* Screen */ = {
 			isa = PBXGroup;
 			children = (
+				D11ECF4F2FCBD4D500491AD3 /* FeedbackModule */,
+				D1E675EC2FCAACBB0086A7E8 /* CryptoHeatmapModule */,
 				D12FC2082FB1D21400632B29 /* SettingsModule */,
 				D12FC1ED2FB044FD00632B29 /* AuthModule */,
 				D1DC8AEF2F8D21620067F761 /* TabBarController */,
@@ -788,6 +797,7 @@
 				D12FC1CE2FA7861600632B29 /* AppServices.swift */,
 				D12FC20F2FB1D2F600632B29 /* AppRouter.swift */,
 				D12FC2182FB1F00D00632B29 /* Coordinator.swift */,
+				D18494CF2FC7461E008BEA00 /* AppLogger.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -906,6 +916,16 @@
 				D1DC8B4A2F91A3770067F761 /* ActionButton.swift */,
 			);
 			path = View;
+			sourceTree = "<group>";
+		};
+		D1E675EC2FCAACBB0086A7E8 /* CryptoHeatmapModule */ = {
+			isa = PBXGroup;
+			children = (
+				D1E675ED2FCAACFC0086A7E8 /* HeatmapView.swift */,
+				D1E675EF2FCAAD140086A7E8 /* HeatmapGrid.swift */,
+				D1E675F12FCAAD2C0086A7E8 /* HeatmapCoin.swift */,
+			);
+			path = CryptoHeatmapModule;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1084,10 +1104,12 @@
 				D12FC2282FB1F12400632B29 /* SellerInfoAssembly.swift in Sources */,
 				D1DC8AE42F8D1FCE0067F761 /* Theme.swift in Sources */,
 				D1DC8B002F8D22070067F761 /* CurrencyShortPickerViewController.swift in Sources */,
+				D1E675F22FCAAD2C0086A7E8 /* HeatmapCoin.swift in Sources */,
 				D12FC1FF2FB1CF1100632B29 /* AuthView.swift in Sources */,
 				D1DC8B2C2F8D30760067F761 /* TradeScreenAssembly.swift in Sources */,
 				D12FC1B42F9CFDA700632B29 /* BotIdentity.swift in Sources */,
 				D12FC1DD2FAA386B00632B29 /* Endpoint.swift in Sources */,
+				D1E675EE2FCAACFC0086A7E8 /* HeatmapView.swift in Sources */,
 				D12FC1FA2FB1CD7600632B29 /* CredentialsValidator.swift in Sources */,
 				D1DC8B2F2F8D333B0067F761 /* ChartViewController.swift in Sources */,
 				D12FC1C72F9E5F3700632B29 /* P2PView.swift in Sources */,
@@ -1105,6 +1127,7 @@
 				D12FC1B02F9C6D6800632B29 /* ChartCollectionView.swift in Sources */,
 				D12FC2382FB9679600632B29 /* P2PRepository.swift in Sources */,
 				D1DC8B0D2F8D228C0067F761 /* CurrencyPairScreenView.swift in Sources */,
+				D1E675F02FCAAD140086A7E8 /* HeatmapGrid.swift in Sources */,
 				D12FC2042FB1D0A000632B29 /* AuthPresenter.swift in Sources */,
 				D1DC8AEC2F8D20370067F761 /* ThemeSpacing.swift in Sources */,
 				D12FC1AC2F9B272A00632B29 /* CurrencyPairCollectionView + DataSource.swift in Sources */,
@@ -1122,6 +1145,7 @@
 				D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */,
 				D12FC20E2FB1D24400632B29 /* SettingsAssembly.swift in Sources */,
 				D1DC8AFB2F8D21D20067F761 /* CurrencyPairScreenFavoriteView.swift in Sources */,
+				D11ECF512FCBD4EB00491AD3 /* FeedbackView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

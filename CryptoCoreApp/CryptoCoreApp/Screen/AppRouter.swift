@@ -28,6 +28,7 @@ private extension AppRouter {
         splash.onFinish = { [weak self] in
             self?.showAuth()
         }
+        
         setRoot(splash, animated: false)
     }
     
@@ -35,7 +36,9 @@ private extension AppRouter {
         let authVC = AuthAssembly.make { [weak self] in
             self?.showMain()
         }
-        setRoot(authVC, animated: true)
+        
+        let nav = UINavigationController(rootViewController: authVC)
+        setRoot(nav, animated: true)
     }
     
     func showMain() {
@@ -48,6 +51,7 @@ private extension AppRouter {
                 self?.logout()
             }
         )
+        
         setRoot(tabBar, animated: true)
     }
     

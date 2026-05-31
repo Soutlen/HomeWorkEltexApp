@@ -7,6 +7,7 @@
 
 import UIKit
 import Combine
+import SwiftUI
 
 protocol AuthViewInput: AnyObject {
     func setSubmitEnabled(_ enabled: Bool)
@@ -77,6 +78,12 @@ private extension AuthViewController {
                 self?.output.didTapSubmit()
             }
             .store(in: &cancellables)
+        
+        contentView.feedbackPublisher
+            .sink { [weak self] in
+                self?.openFeedback()
+            }
+            .store(in: &cancellables)
     }
     
     func bindOutputs() {
@@ -86,6 +93,11 @@ private extension AuthViewController {
                 self?.contentView.setSubmitEnabled(enabled)
             }
             .store(in: &cancellables)
+    }
+    
+    private func openFeedback() {
+        let viewController = UIHostingController(rootView: FeedbackView())
+        navigationController?.pushViewController(viewController, animated: true)
     }
 }
 
