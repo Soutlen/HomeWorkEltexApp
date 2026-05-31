@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		D11ECF512FCBD4EB00491AD3 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11ECF502FCBD4EB00491AD3 /* FeedbackView.swift */; };
+		D11ECF532FCC44EF00491AD3 /* FeedbackViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11ECF522FCC44EF00491AD3 /* FeedbackViewModel.swift */; };
 		D12FC1972F93FC0E00632B29 /* LineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1962F93FC0E00632B29 /* LineChartView.swift */; };
 		D12FC19E2F96982600632B29 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D12FC19D2F96982600632B29 /* Launch Screen.storyboard */; };
 		D12FC1A12F96990000632B29 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12FC1A02F96990000632B29 /* SplashScreenViewController.swift */; };
@@ -129,6 +130,7 @@
 
 /* Begin PBXFileReference section */
 		D11ECF502FCBD4EB00491AD3 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
+		D11ECF522FCC44EF00491AD3 /* FeedbackViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackViewModel.swift; sourceTree = "<group>"; };
 		D12FC1962F93FC0E00632B29 /* LineChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineChartView.swift; sourceTree = "<group>"; };
 		D12FC19D2F96982600632B29 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		D12FC1A02F96990000632B29 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
@@ -263,6 +265,7 @@
 			isa = PBXGroup;
 			children = (
 				D11ECF502FCBD4EB00491AD3 /* FeedbackView.swift */,
+				D11ECF522FCC44EF00491AD3 /* FeedbackViewModel.swift */,
 			);
 			path = FeedbackModule;
 			sourceTree = "<group>";
@@ -1141,6 +1144,7 @@
 				D12FC1F52FB047A200632B29 /* KeychainHelper.swift in Sources */,
 				D12FC1F72FB1CC1800632B29 /* AuthStore.swift in Sources */,
 				D12FC1D82FA8ED8200632B29 /* OfferBuilder.swift in Sources */,
+				D11ECF532FCC44EF00491AD3 /* FeedbackViewModel.swift in Sources */,
 				D12FC1D42FA8E18E00632B29 /* ApiRequest.swift in Sources */,
 				D1DC8ADE2F8D1FA80067F761 /* SceneDelegate.swift in Sources */,
 				D12FC20E2FB1D24400632B29 /* SettingsAssembly.swift in Sources */,

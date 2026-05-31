@@ -8,24 +8,19 @@
 import SwiftUI
 
 struct FeedbackView: View {
-    @State private var authorName = ""
-    @State private var messageText = ""
-    @State private var isAgreementChecked = false
-    @State private var isAgreementVisible = false
-    @State private var isSentAlertVisible = false
-    
+    @StateObject private var viewModel = FeedbackViewModel()
     
     var body: some View {
         ZStack {
             fromContent
             
-            if isAgreementVisible {
+            if viewModel.isAgreementVisible {
                 agreementOverlay
             }
         }
         .navigationTitle("Обратная связь")
         .navigationBarTitleDisplayMode(.inline)
-        .alert("Обращение отправлено", isPresented: $isSentAlertVisible) {
+        .alert("Обращение отправлено", isPresented: $viewModel.isSentAlertVisible) {
             Button("Ок", role: .cancel) {}
         } message: {
             Text("Спасибо за обратную связь.")
@@ -37,47 +32,61 @@ struct FeedbackView: View {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Форма обращения")
                     .font(.title2.bold())
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Имя автора")
-                        .font(.headline)
-                    TextField("Введите имя", text: $authorName)
-                        .textFieldStyle(.roundedBorder)
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Текст обращения")
-                        .font(.headline)
-                    TextEditor(text: $messageText)
-                        .frame(minHeight: 160)
-                        .padding(8)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(Color.gray.opacity(0.4))
-                        )
-                }
+                
+                authorNameField
+                messageField
                 agreementRow
-                Button {
-                    isSentAlertVisible = true
-                } label: {
-                    Text("Отправить")
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(isAgreementChecked ? Color.blue : Color.gray.opacity(0.5))
-                        .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
-                .disabled(!isAgreementChecked)
+                submitButton
+                
                 Spacer()
             }
             .padding()
         }
     }
     
+    private var authorNameField: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Имя автора")
+                .font(.headline)
+            
+            TextField("Введите имя", text: $viewModel.authorName)
+                .textFieldStyle(.roundedBorder)
+            
+            if let error = viewModel.authorNameError {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
+        }
+    }
+    
+    private var messageField: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Текст обращения")
+                .font(.headline)
+            
+            TextEditor(text: $viewModel.messageText)
+                .frame(minHeight: 160)
+                .padding(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(Color.gray.opacity(0.4))
+                )
+            
+            if let error = viewModel.messageTextError {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
+        }
+    }
+    
     private var agreementRow: some View {
         HStack(alignment: .top, spacing: 10) {
             Button {
-                isAgreementChecked.toggle()
+                viewModel.toggleAgreement()
             } label: {
-                Image(systemName: isAgreementChecked ? "checkmark.square.fill" : "square")
+                Image(systemName: viewModel.isAgreementChecked ? "checkmark.square.fill" : "square")
                     .font(.title3)
             }
             
@@ -86,7 +95,7 @@ struct FeedbackView: View {
                     .foregroundStyle(.primary)
                 
                 Button {
-                    isAgreementVisible = true
+                    viewModel.showAgreement()
                 } label: {
                     Text("обработку данных")
                         .foregroundStyle(.blue)
@@ -97,12 +106,26 @@ struct FeedbackView: View {
         }
     }
     
+    private var submitButton: some View {
+        Button {
+            viewModel.sendFeedback()
+        } label: {
+            Text("Отправить")
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+                .background(viewModel.isSubmitEnabled ? Color.blue : Color.gray.opacity(0.5))
+                .foregroundStyle(.white)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+        }
+        .disabled(!viewModel.isSubmitEnabled)
+    }
+    
     private var agreementOverlay: some View {
         ZStack {
             Color.black.opacity(0.45)
                 .ignoresSafeArea()
                 .onTapGesture {
-                    isAgreementVisible = false
+                    viewModel.hideAgreement()
                 }
             
             VStack(spacing: 16) {
@@ -118,7 +141,7 @@ struct FeedbackView: View {
                 }
                 
                 Button {
-                    isAgreementVisible = false
+                    viewModel.hideAgreement()
                 } label: {
                     Text("Закрыть")
                         .frame(maxWidth: .infinity)
