@@ -9,6 +9,7 @@ import SwiftUI
 
 struct FeedbackView: View {
     @StateObject private var viewModel = FeedbackViewModel()
+    @State private var isSwipeFieldHighlighted = false
     
     var body: some View {
         ZStack {
@@ -16,14 +17,24 @@ struct FeedbackView: View {
             
             if viewModel.isAgreementVisible {
                 agreementOverlay
+                    .transition(.opacity)
+            }
+            
+            if viewModel.isBotCheckVisible {
+                botCheckOverlay
+                    .transition(.scale.combined(with: .opacity))
             }
         }
+        .animation(.easeInOut(duration: 0.25), value: viewModel.isAgreementVisible)
+        .animation(.easeInOut(duration: 0.25), value: viewModel.isBotCheckVisible)
         .navigationTitle("Обратная связь")
         .navigationBarTitleDisplayMode(.inline)
-        .alert("Обращение отправлено", isPresented: $viewModel.isSentAlertVisible) {
-            Button("Ок", role: .cancel) {}
-        } message: {
-            Text("Спасибо за обратную связь.")
+        .alert(item: $viewModel.activeAlert) { alert in
+            Alert(
+                title: Text(alert.title),
+                message: Text(alert.message),
+                dismissButton: .default(Text("OK"))
+            )
         }
     }
     
@@ -35,6 +46,7 @@ struct FeedbackView: View {
                 
                 authorNameField
                 messageField
+                directionSelector
                 agreementRow
                 submitButton
                 
@@ -56,8 +68,10 @@ struct FeedbackView: View {
                 Text(error)
                     .font(.caption)
                     .foregroundStyle(.red)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
+        .animation(.easeInOut(duration: 0.2), value: viewModel.authorNameError)
     }
     
     private var messageField: some View {
@@ -77,8 +91,18 @@ struct FeedbackView: View {
                 Text(error)
                     .font(.caption)
                     .foregroundStyle(.red)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
+        .animation(.easeInOut(duration: 0.2), value: viewModel.messageTextError)
+    }
+    
+    private var directionSelector: some View {
+        FeedbackDirectionSelectorRepresentable(
+            directions: viewModel.availableDirections,
+            selectedDirections: $viewModel.selectedDirections
+        )
+        .fixedSize(horizontal: false, vertical: true)
     }
     
     private var agreementRow: some View {
@@ -116,8 +140,10 @@ struct FeedbackView: View {
                 .background(viewModel.isSubmitEnabled ? Color.blue : Color.gray.opacity(0.5))
                 .foregroundStyle(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
+                .scaleEffect(viewModel.isSubmitEnabled ? 1.0 : 0.98)
         }
         .disabled(!viewModel.isSubmitEnabled)
+        .animation(.spring(response: 0.25, dampingFraction: 0.8), value: viewModel.isSubmitEnabled)
     }
     
     private var agreementOverlay: some View {
@@ -155,6 +181,66 @@ struct FeedbackView: View {
             .frame(maxWidth: 340, maxHeight: 520)
             .background(Color(.systemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 18))
+            .shadow(radius: 20)
+            .padding()
+        }
+    }
+    
+    private var botCheckOverlay: some View {
+        ZStack {
+            Color.black.opacity(0.45)
+                .ignoresSafeArea()
+
+            VStack(spacing: 18) {
+                Text("Проверка на бота")
+                    .font(.title3.bold())
+
+                VStack(spacing: 6) {
+                    Text("Следующая команда")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+
+                    Text(viewModel.currentBotCommand.title)
+                        .font(.headline)
+                        .foregroundStyle(.blue)
+                }
+
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(isSwipeFieldHighlighted ? Color.blue.opacity(0.3) : Color.gray.opacity(0.15))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18)
+                            .stroke(Color.blue.opacity(0.35), lineWidth: 1)
+                    )
+                    .frame(width: 260, height: 260)
+                    .overlay {
+                        Text("Сделайте свайп")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .gesture(
+                        DragGesture(minimumDistance: 20)
+                            .onChanged { _ in
+                                withAnimation(.easeInOut(duration: 0.15)) {
+                                    isSwipeFieldHighlighted = true
+                                }
+                            }
+                            .onEnded { value in
+                                withAnimation(.easeInOut(duration: 0.15)) {
+                                    isSwipeFieldHighlighted = false
+                                }
+
+                                viewModel.handleSwipe(translation: value.translation)
+                            }
+                    )
+
+                Text("Выполните команду свайпом по квадрату")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding()
+            .frame(maxWidth: 340)
+            .background(Color(.systemBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 20))
             .shadow(radius: 20)
             .padding()
         }
