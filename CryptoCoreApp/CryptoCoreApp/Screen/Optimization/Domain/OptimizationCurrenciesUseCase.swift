@@ -1,5 +1,5 @@
 //
-//  OptimizationCurrenciesListView.swift
+//  OptimizationCurrenciesUseCase.swift
 //  CryptoCoreApp
 //
 //  Created by Евгений Глоба on 6/14/26.
